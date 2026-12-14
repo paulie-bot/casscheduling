@@ -1,0 +1,350 @@
+from datetime import *
+import time
+import os
+import keyboard
+import sys
+
+def resource_path(relative_path):
+    base_path = getattr(sys, '_MEIPASS', os.path.dirname(os.path.abspath(__file__)))
+    return os.path.join(base_path, relative_path)
+
+today = date.today()
+start_of_year = date(today.year, 1, 1)
+days_elapsed = (today - start_of_year).days
+now = datetime.now()
+readable = now.strftime("%I:%M:%S %p")
+midnight = now.replace(hour=0, minute=0, second=0, microsecond=0)
+elapsed = now - midnight
+seconds_elapsed = elapsed.total_seconds()
+running = True
+
+main_menu_loaded = True
+schedule_menu_loaded = False
+modify_schedule_menu_loaded = False
+
+taking_input = False
+
+global day_over
+day_over = False
+
+def addDay(s, c):
+	return (date.today() + timedelta(days=c)).strftime("%m/%d")
+
+def returnSecondsAt(hour, minute, second):
+	return ((hour*60)*60) + (minute*60) + second
+
+def returnSecondsSince(hour, minute, second):
+	now = datetime.now()
+	readable = now.strftime("%H %M %S")
+	readablespl = readable.split(" ")
+	seconds = returnSecondsAt(int(readablespl[0]), int(readablespl[1]), int(readablespl[2]))
+	seconds2 = returnSecondsAt(hour, minute, second)
+	return seconds-seconds2
+
+with open(resource_path('daystoignore.txt'), 'r') as file:
+	daysoff = file.readlines()
+
+	for i in range(len(daysoff)):
+		daysoff[i] = daysoff[i].strip("\n")
+
+def setMenu():
+	global main_menu_loaded
+	global schedule_menu_loaded
+	global modify_schedule_menu_loaded
+
+	main_menu_loaded = False
+	schedule_menu_loaded = False
+	modify_schedule_menu_loaded = True
+	schedule_menu_loaded = False
+	print("Loading...")
+
+with open(resource_path('daydate.txt'), 'r') as file:
+	day = file.readlines()
+
+if seconds_elapsed > 52000:
+	day_over = True
+
+	if day[1] == now.strftime("%m/%d"):
+		with open(resource_path('daydate.txt'), 'w') as f:
+			if day[0].strip("\n") == "A":
+				f.write("B\n")
+				f.write(addDay(day[0], 1))
+			elif day[0].strip("\n") == "B":
+				f.write("C\n")
+				f.write(addDay(day[0], 1))
+			elif day[0].strip("\n") == "C":
+				f.write("D\n")
+				f.write(addDay(day[0], 1))
+			if day[0].strip("\n") == "D":
+				f.write("A\n")
+				f.write(addDay(day[0], 1))
+
+with open(resource_path('daydate.txt'), 'r') as file:
+	day = file.readlines()
+
+with open(resource_path('schedule.txt'), 'r') as file:
+	schedule = file.readlines()
+
+	for i in range(len(schedule)):
+		schedule[i] = schedule[i].replace("\n", "")
+
+def load_schedule():
+	global taking_input
+	if taking_input == False:	
+		clear_screen()
+
+		global main_menu_loaded
+		global schedule_menu_loaded
+
+		main_menu_loaded = False
+		schedule_menu_loaded = True
+		modify_schedule_menu_loaded = False
+
+		print("═"*40)
+		for i in range(len(schedule)):
+			print(f"Block {i+1}: {schedule[i]}")
+		print("═"*40)
+		print("E: Create Schedule")
+		print("T: Write Current Schedule")
+		print("R: Main Menu")
+		print("═"*40)
+
+def write_schedule():
+	global schedule
+	global schedule_menu_loaded
+	global modify_schedule_menu_loaded
+
+	if schedule_menu_loaded == True and modify_schedule_menu_loaded == False:
+		with open(resource_path('schedule.txt'), 'w') as file:
+			for item in schedule:
+				file.write(f"{item}\n")
+
+	print("Schedule Successfully Written!")
+
+def modify_schedule():
+	keyboard.unhook_all_hotkeys()
+	clear_screen()
+
+	global schedule_menu_loaded
+	global main_menu_loaded
+	global modify_schedule_menu_loaded
+
+	if schedule_menu_loaded == True:
+		main_menu_loaded = False
+		schedule_menu_loaded = False
+		modify_schedule_menu_loaded = True
+		schedule_menu_loaded = False
+	else:
+		pass
+
+	if modify_schedule_menu_loaded == True:
+		print("═"*40)
+		print(f"(1) Period 1: {schedule[0]}")
+		print(f"(2) Period 2: {schedule[1]}")
+		print(f"(3) Period 3: {schedule[2]}")
+		print(f"(4) Period 4: {schedule[3]}")
+		print(f"(5) Period 5: {schedule[4]}")
+		print(f"(6) Period 6: {schedule[5]}")
+		print(f"(7) Period 7: {schedule[6]}")
+		print(f"(8) Period 8: {schedule[7]}")
+		print(f"(9) A Day Lunch: {schedule[8]}")
+		print(f"(10) B Day Lunch: {schedule[9]}")
+		print(f"(11) C Day Lunch: {schedule[10]}")
+		print(f"(12) D Day Lunch: {schedule[11]}")
+		print("═"*40)
+		print("R: Main Menu")
+		print("═"*40)
+
+		taking_input = True
+		selected = input(">> ")
+
+		match selected:
+			case '1':
+				print("═"*40)
+				print("What would you like to change it to (Period 1)?")
+				print("═"*40)
+				change = input(">> ")
+
+				schedule[0] = change
+			case '2':
+				print("═"*40)
+				print("What would you like to change it to (Period 2)?")
+				print("═"*40)
+				change = input(">> ")
+
+				schedule[1] = change
+			case '3':
+				print("═"*40)
+				print("What would you like to change it to (Period 3)?")
+				print("═"*40)
+				change = input(">> ")
+
+				schedule[2] = change
+			case '4':
+				print("═"*40)
+				print("What would you like to change it to (Period 4)?")
+				print("═"*40)
+				change = input(">> ")
+
+				schedule[3] = change
+			case '5':
+				print("═"*40)
+				print("What would you like to change it to (Period 5)?")
+				print("═"*40)
+				change = input(">> ")
+
+				schedule[4] = change
+			case '6':
+				print("═"*40)
+				print("What would you like to change it to (Period 6)?")
+				print("═"*40)
+				change = input(">> ")
+
+				schedule[5] = change
+			case '7':
+				print("═"*40)
+				print("What would you like to change it to (Period 7)?")
+				print("═"*40)
+				change = input(">> ")
+
+				schedule[6] = change
+			case '8':
+				print("═"*40)
+				print("What would you like to change it to (Period 8)?")
+				print("═"*40)
+				change = input(">> ")
+
+				schedule[7] = change
+			case '9':
+				print("═"*40)
+				print("What would you like to change it to (Lunch A Day)?")
+				print("═"*40)
+				change = input(">> ")
+
+				schedule[8] = change
+			case '10':
+				print("═"*40)
+				print("What would you like to change it to (Lunch B Day)?")
+				print("═"*40)
+				change = input(">> ")
+
+				schedule[9] = change
+			case '11':
+				print("═"*40)
+				print("What would you like to change it to (Lunch C Day)?")
+				print("═"*40)
+				change = input(">> ")
+
+				schedule[10] = change
+			case '12':
+				print("═"*40)
+				print("What would you like to change it to (Lunch D Day)?")
+				print("═"*40)
+				change = input(">> ")
+
+				schedule[11] = change
+			case 'R':
+				taking_input = False
+				main_menu()
+			case 'r':
+				taking_input = False
+				main_menu()
+
+		main_menu_loaded = True
+		schedule_menu_loaded = False
+		modify_schedule_menu_loaded = False
+		taking_input = False
+
+		keyboard.add_hotkey('f', load_schedule)
+		keyboard.add_hotkey('e', setMenu)
+		keyboard.add_hotkey('r', main_menu)
+		keyboard.add_hotkey('q', exit_program)
+		keyboard.add_hotkey('t', write_schedule)
+
+def clear_screen():
+	os.system('cls' if os.name == 'nt' else 'clear')
+
+def main_menu():
+	global taking_input
+	if taking_input == False:
+		clear_screen()
+
+		global main_menu_loaded
+		global schedule_menu_loaded
+		global modify_schedule_menu_loaded
+
+		global now
+		global readable
+		global readable_current_date
+		global midnight
+		global elapsed
+		global seconds_elapsed
+
+		main_menu_loaded = True
+		schedule_menu_loaded = False
+		modify_schedule_menu_loaded = False
+
+
+		print("═"*40)
+		print(f"Date: {now.strftime("%m/%d/%Y")}")
+		print(f"Time: {readable}")
+		if day_over:
+			print(f"Next Day: {day[0].strip("\n")}")
+			if readable_current_date == day[1].strip("\n"):
+				print("═"*40)
+				print(f"Time until first bell (7:40am) : {timedelta(int((returnSecondsAt(7, 40, 0) - seconds_elapsed)))}")
+				print("═"*40)
+			else:
+				print("═"*40)
+				print(f"Time until first bell (7:40am) : {timedelta(seconds=int((returnSecondsAt(24, 0, 0) - seconds_elapsed)+returnSecondsAt(7, 40, 0)))}")
+				print("═"*40)
+		else:
+			print(f"Day: {day[0].strip("\n")}")
+			if seconds_elapsed > returnSecondsAt(7, 40, 0) and seconds_elapsed < returnSecondsAt(8, 38, 0):
+				print("═"*40)
+				print(f"Block 1: {timedelta(seconds=int(returnSecondsAt(8, 38, 0) - returnSecondsSince(7, 40, 0)))} left in block")
+				print("═"*40)
+			elif seconds_elapsed > returnSecondsAt(8, 38, 0) and seconds_elapsed < returnSecondsAt(8, 43, 0):
+				print("═"*40)
+				print(f"Announcements: {timedelta(seconds=int(returnSecondsAt(8, 43, 0) - returnSecondsSince(8, 38, 0)))} left in block")
+				print("═"*40)
+			elif seconds_elapsed > returnSecondsAt(8, 47, 0) and seconds_elapsed < returnSecondsAt(9, 45, 0):
+				print("═"*40)
+				print(f"Block 2: {timedelta(seconds=int(returnSecondsAt(8, 43, 0) - returnSecondsSince(8, 38, 0)))} left in block")
+				print("═"*40)
+			elif seconds_elapsed > returnSecondsAt(9, 49, 0) and seconds_elapsed < returnSecondsAt(10, 47, 0):
+				print("═"*40)
+				print(f"Block 3: {timedelta(seconds=int(returnSecondsAt(8, 43, 0) - returnSecondsSince(8, 38, 0)))} left in block")
+				print("═"*40)
+		print("F: Schedule Menu")
+		print("Q: Exit Program")
+		print("═"*40)
+
+def exit_program():
+	global running
+	running = False
+
+
+keyboard.add_hotkey('f', load_schedule)
+keyboard.add_hotkey('e', setMenu)
+keyboard.add_hotkey('r', main_menu)
+keyboard.add_hotkey('q', exit_program)
+keyboard.add_hotkey('t', write_schedule)
+
+while running:
+	now = datetime.now()
+	readable = now.strftime("%I:%M:%S %p")
+	readable_current_date = now.strftime("%m/%d")
+	midnight = now.replace(hour=0, minute=0, second=0, microsecond=0)
+	elapsed = now - midnight
+	seconds_elapsed = elapsed.total_seconds()
+
+	if main_menu_loaded == True:
+		main_menu()
+	elif schedule_menu_loaded == True:
+		load_schedule()
+	elif modify_schedule_menu_loaded == True:
+		modify_schedule()
+
+	time.sleep(1)
+	clear_screen()
