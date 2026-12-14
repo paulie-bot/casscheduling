@@ -4,7 +4,7 @@ import os
 try:
 	import keyboard
 	use_keyboard = True
-except:
+except OSError:
 	use_keyboard = False
 import sys
 
