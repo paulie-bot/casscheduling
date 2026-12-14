@@ -1,7 +1,11 @@
 from datetime import *
 import time
 import os
-import keyboard
+try:
+	import keyboard
+	use_keyboard = True
+except:
+	use_keyboard = False
 import sys
 
 #whatever google told me to use to make sure pyinstaller doesnt fuck up file reading post compilation
@@ -80,6 +84,9 @@ if seconds_elapsed > 52000:
 				f.write("A\n")
 				f.write(addDay(day[0], 1))
 
+if seconds_elapsed < int(returnSecondsAt(7, 40, 0)):
+	day_over = True
+
 with open(resource_path('daydate.txt'), 'r') as file:
 	day = file.readlines()
 
@@ -123,7 +130,8 @@ def write_schedule():
 	print("Schedule Successfully Written!")
 
 def modify_schedule():
-	keyboard.unhook_all_hotkeys()
+	if use_keyboard == True:
+		keyboard.unhook_all_hotkeys()
 	clear_screen()
 
 	global schedule_menu_loaded
@@ -256,11 +264,12 @@ def modify_schedule():
 		modify_schedule_menu_loaded = False
 		taking_input = False
 
-		keyboard.add_hotkey('f', load_schedule)
-		keyboard.add_hotkey('e', setMenu)
-		keyboard.add_hotkey('r', main_menu)
-		keyboard.add_hotkey('q', exit_program)
-		keyboard.add_hotkey('t', write_schedule)
+		if use_keyboard == True:
+			keyboard.add_hotkey('f', load_schedule)
+			keyboard.add_hotkey('e', setMenu)
+			keyboard.add_hotkey('r', main_menu)
+			keyboard.add_hotkey('q', exit_program)
+			keyboard.add_hotkey('t', write_schedule)
 
 def clear_screen():
 	os.system('cls' if os.name == 'nt' else 'clear')
@@ -293,7 +302,7 @@ def main_menu():
 			print(f"Next Day: {day[0].strip("\n")}")
 			if readable_current_date == day[1].strip("\n"):
 				print("═"*40)
-				print(f"Time until first bell (7:40am) : {timedelta(int((returnSecondsAt(7, 40, 0) - seconds_elapsed)))}")
+				print(f"Time until first bell (7:40am) : {timedelta(seconds=int((returnSecondsAt(7, 40, 0) - seconds_elapsed)))}")
 				print("═"*40)
 			else:
 				print("═"*40)
@@ -326,11 +335,12 @@ def exit_program():
 	running = False
 
 
-keyboard.add_hotkey('f', load_schedule)
-keyboard.add_hotkey('e', setMenu)
-keyboard.add_hotkey('r', main_menu)
-keyboard.add_hotkey('q', exit_program)
-keyboard.add_hotkey('t', write_schedule)
+if use_keyboard == True:
+	keyboard.add_hotkey('f', load_schedule)
+	keyboard.add_hotkey('e', setMenu)
+	keyboard.add_hotkey('r', main_menu)
+	keyboard.add_hotkey('q', exit_program)
+	keyboard.add_hotkey('t', write_schedule)
 
 while running:
 	now = datetime.now()
