@@ -2,16 +2,30 @@ from datetime import *
 import time
 import os
 try:
-	import keyboard
+	from pynput.keyboard import Controller, Key, Listener
 	use_keyboard = True
-except:
+except OSError:
 	use_keyboard = False
+	import tty
+	import termios
+
 import sys
+
+keyboard = Controller()
 
 #whatever google told me to use to make sure pyinstaller doesnt fuck up file reading post compilation
 def resource_path(relative_path):
     base_path = getattr(sys, '_MEIPASS', os.path.dirname(os.path.abspath(__file__)))
     return os.path.join(base_path, relative_path)
+
+if not use_keyboard:
+	def get_key():
+	    if select.select([sys.stdin], [], [], 0) == ([sys.stdin], [], []):
+	        return sys.stdin.read(1)
+	    return None
+
+if not use_keyboard:
+	old_settings = termios.tcgetattr(sys.stdin)
 
 today = date.today()
 start_of_year = date(today.year, 1, 1)
@@ -130,8 +144,6 @@ def write_schedule():
 	print("Schedule Successfully Written!")
 
 def modify_schedule():
-	if use_keyboard == True:
-		keyboard.unhook_all_hotkeys()
 	clear_screen()
 
 	global schedule_menu_loaded
@@ -264,13 +276,6 @@ def modify_schedule():
 		modify_schedule_menu_loaded = False
 		taking_input = False
 
-		if use_keyboard == True:
-			keyboard.add_hotkey('f', load_schedule)
-			keyboard.add_hotkey('e', setMenu)
-			keyboard.add_hotkey('r', main_menu)
-			keyboard.add_hotkey('q', exit_program)
-			keyboard.add_hotkey('t', write_schedule)
-
 def clear_screen():
 	os.system('cls' if os.name == 'nt' else 'clear')
 
@@ -289,6 +294,7 @@ def main_menu():
 		global midnight
 		global elapsed
 		global seconds_elapsed
+		global listener
 
 		main_menu_loaded = True
 		schedule_menu_loaded = False
@@ -320,12 +326,129 @@ def main_menu():
 				print("═"*40)
 			elif seconds_elapsed > returnSecondsAt(8, 47, 0) and seconds_elapsed < returnSecondsAt(9, 45, 0):
 				print("═"*40)
-				print(f"Block 2: {timedelta(seconds=int(returnSecondsAt(8, 43, 0) - returnSecondsSince(8, 38, 0)))} left in block")
+				print(f"Block 2: {timedelta(seconds=int(returnSecondsAt(9, 45, 0) - returnSecondsSince(8, 47, 0)))} left in block")
 				print("═"*40)
 			elif seconds_elapsed > returnSecondsAt(9, 49, 0) and seconds_elapsed < returnSecondsAt(10, 47, 0):
 				print("═"*40)
-				print(f"Block 3: {timedelta(seconds=int(returnSecondsAt(8, 43, 0) - returnSecondsSince(8, 38, 0)))} left in block")
+				print(f"Block 3: {timedelta(seconds=int(returnSecondsAt(10, 47, 0) - returnSecondsSince(9, 49, 0)))} left in block")
 				print("═"*40)
+			elif seconds_elapsed > returnSecondsAt(9, 49, 0) and seconds_elapsed < returnSecondsAt(10, 47, 0):
+				if day[0] == "A":
+					if schedule[8] == "1" and returnSecondsSince(11, 23, 0) < 0:
+						print("═"*40)
+						print(f"Lunch 1: {timedelta(seconds=int(returnSecondsAt(11, 23, 0) - returnSecondsSince(10, 51, 0)))} left in block")
+						print("═"*40)
+					elif schedule[8] == "1" and returnSecondsSince(11, 23, 0) > 0:
+						print("═"*40)
+						print(f"Block 4: {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(11, 27, 0)))} left in block")
+						print("═"*40)
+					elif schedule[8] == "2" and returnSecondsSince(11, 27, 0) < 0:
+						print("═"*40)
+						print(f"Block 4: {timedelta(seconds=int(returnSecondsAt(11, 23, 0) - returnSecondsSince(10, 51, 0)))} left in block")
+						print("═"*40)
+					elif schedule[8] == "2" and returnSecondsSince(11, 55, 0) > 0:
+						print("═"*40)
+						print(f"Block 4: {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(11, 57, 0)))} left in block")
+						print("═"*40)
+					elif schedule[8] == "2" and returnSecondsSince(11, 23, 0) > 0 and returnSecondsSince(11, 55, 0) < 0:
+						print("═"*40)
+						print(f"Lunch 2: {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(11, 27, 0)))} left in block")
+						print("═"*40)
+					elif schedule[8] == "3" and returnSecondsSince(11, 55, 0) < 0:
+						print("═"*40)
+						print(f"Block 4: {timedelta(seconds=int(returnSecondsAt(11, 55, 0) - returnSecondsSince(10, 51, 0)))} left in block")
+						print("═"*40)
+					elif schedule[8] == "3" and returnSecondsSince(11, 55, 0) > 0:
+						print("═"*40)
+						print(f"Lunch 3: {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(11, 55, 0)))} left in block")
+						print("═"*40)
+				elif day[0] == "B":
+					if schedule[9] == "1" and returnSecondsSince(11, 23, 0) < 0:
+						print("═"*40)
+						print(f"Lunch 1: {timedelta(seconds=int(returnSecondsAt(11, 23, 0) - returnSecondsSince(10, 51, 0)))} left in block")
+						print("═"*40)
+					elif schedule[9] == "1" and returnSecondsSince(11, 23, 0) > 0:
+						print("═"*40)
+						print(f"Block 4: {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(11, 27, 0)))} left in block")
+						print("═"*40)
+					elif schedule[9] == "2" and returnSecondsSince(11, 27, 0) < 0:
+						print("═"*40)
+						print(f"Block 4: {timedelta(seconds=int(returnSecondsAt(11, 23, 0) - returnSecondsSince(10, 51, 0)))} left in block")
+						print("═"*40)
+					elif schedule[9] == "2" and returnSecondsSince(11, 55, 0) > 0:
+						print("═"*40)
+						print(f"Block 4: {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(11, 57, 0)))} left in block")
+						print("═"*40)
+					elif schedule[9] == "2" and returnSecondsSince(11, 23, 0) > 0 and returnSecondsSince(11, 55, 0) < 0:
+						print("═"*40)
+						print(f"Lunch 2: {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(11, 27, 0)))} left in block")
+						print("═"*40)
+					elif schedule[9] == "3" and returnSecondsSince(11, 55, 0) < 0:
+						print("═"*40)
+						print(f"Block 4: {timedelta(seconds=int(returnSecondsAt(11, 55, 0) - returnSecondsSince(10, 51, 0)))} left in block")
+						print("═"*40)
+					elif schedule[9] == "3" and returnSecondsSince(11, 55, 0) > 0:
+						print("═"*40)
+						print(f"Lunch 3: {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(11, 55, 0)))} left in block")
+						print("═"*40)
+				elif day[0] == "C":
+					if schedule[10] == "1" and returnSecondsSince(11, 23, 0) < 0:
+						print("═"*40)
+						print(f"Lunch 1: {timedelta(seconds=int(returnSecondsAt(11, 23, 0) - returnSecondsSince(10, 51, 0)))} left in block")
+						print("═"*40)
+					elif schedule[10] == "1" and returnSecondsSince(11, 23, 0) > 0:
+						print("═"*40)
+						print(f"Block 4: {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(11, 27, 0)))} left in block")
+						print("═"*40)
+					elif schedule[10] == "2" and returnSecondsSince(11, 27, 0) < 0:
+						print("═"*40)
+						print(f"Block 4: {timedelta(seconds=int(returnSecondsAt(11, 23, 0) - returnSecondsSince(10, 51, 0)))} left in block")
+						print("═"*40)
+					elif schedule[10] == "2" and returnSecondsSince(11, 55, 0) > 0:
+						print("═"*40)
+						print(f"Block 4: {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(11, 57, 0)))} left in block")
+						print("═"*40)
+					elif schedule[10] == "2" and returnSecondsSince(11, 23, 0) > 0 and returnSecondsSince(11, 55, 0) < 0:
+						print("═"*40)
+						print(f"Lunch 2: {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(11, 27, 0)))} left in block")
+						print("═"*40)
+					elif schedule[10] == "3" and returnSecondsSince(11, 55, 0) < 0:
+						print("═"*40)
+						print(f"Block 4: {timedelta(seconds=int(returnSecondsAt(11, 55, 0) - returnSecondsSince(10, 51, 0)))} left in block")
+						print("═"*40)
+					elif schedule[10] == "3" and returnSecondsSince(11, 55, 0) > 0:
+						print("═"*40)
+						print(f"Lunch 3: {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(11, 55, 0)))} left in block")
+						print("═"*40)
+				elif day[0] == "D":
+					if schedule[11] == "1" and returnSecondsSince(11, 23, 0) < 0:
+						print("═"*40)
+						print(f"Lunch 1: {timedelta(seconds=int(returnSecondsAt(11, 23, 0) - returnSecondsSince(10, 51, 0)))} left in block")
+						print("═"*40)
+					elif schedule[11] == "1" and returnSecondsSince(11, 23, 0) > 0:
+						print("═"*40)
+						print(f"Block 4: {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(11, 27, 0)))} left in block")
+						print("═"*40)
+					elif schedule[11] == "2" and returnSecondsSince(11, 27, 0) < 0:
+						print("═"*40)
+						print(f"Block 4: {timedelta(seconds=int(returnSecondsAt(11, 23, 0) - returnSecondsSince(10, 51, 0)))} left in block")
+						print("═"*40)
+					elif schedule[11] == "2" and returnSecondsSince(11, 55, 0) > 0:
+						print("═"*40)
+						print(f"Block 4: {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(11, 57, 0)))} left in block")
+						print("═"*40)
+					elif schedule[11] == "2" and returnSecondsSince(11, 23, 0) > 0 and returnSecondsSince(11, 55, 0) < 0:
+						print("═"*40)
+						print(f"Lunch 2: {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(11, 27, 0)))} left in block")
+						print("═"*40)
+					elif schedule[11] == "3" and returnSecondsSince(11, 55, 0) < 0:
+						print("═"*40)
+						print(f"Block 4: {timedelta(seconds=int(returnSecondsAt(11, 55, 0) - returnSecondsSince(10, 51, 0)))} left in block")
+						print("═"*40)
+					elif schedule[11] == "3" and returnSecondsSince(11, 55, 0) > 0:
+						print("═"*40)
+						print(f"Lunch 3: {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(11, 55, 0)))} left in block")
+						print("═"*40)
 		print("F: Schedule Menu")
 		print("Q: Exit Program")
 		print("═"*40)
@@ -334,28 +457,87 @@ def exit_program():
 	global running
 	running = False
 
+def on_press(key):
+	global running
+	global main_menu_loaded
+	global modify_schedule_menu_loaded
+	global schedule_menu_loaded
+	global listener
+
+	try:
+		if key.char == 'q':
+			running = False
+			return False
+		elif key.char == 'f' and main_menu_loaded == True:
+			load_schedule()
+		elif key.char == 'r' and schedule_menu_loaded == True:
+			main_menu()
+		elif key.char == 'e' and schedule_menu_loaded == True:
+			modify_schedule()
+		elif key.char == 't' and schedule_menu_loaded == True:
+			write_schedule()
+	except AttributeError:
+		pass
 
 if use_keyboard == True:
-	keyboard.add_hotkey('f', load_schedule)
-	keyboard.add_hotkey('e', setMenu)
-	keyboard.add_hotkey('r', main_menu)
-	keyboard.add_hotkey('q', exit_program)
-	keyboard.add_hotkey('t', write_schedule)
+	listener = Listener(on_press=on_press)
+	listener.start()
 
-while running:
-	now = datetime.now()
-	readable = now.strftime("%I:%M:%S %p")
-	readable_current_date = now.strftime("%m/%d")
-	midnight = now.replace(hour=0, minute=0, second=0, microsecond=0)
-	elapsed = now - midnight
-	seconds_elapsed = elapsed.total_seconds()
+if use_keyboard:
+	while running:
+		now = datetime.now()
+		readable = now.strftime("%I:%M:%S %p")
+		readable_current_date = now.strftime("%m/%d")
+		midnight = now.replace(hour=0, minute=0, second=0, microsecond=0)
+		elapsed = now - midnight
+		seconds_elapsed = elapsed.total_seconds()
 
-	if main_menu_loaded == True:
-		main_menu()
-	elif schedule_menu_loaded == True:
-		load_schedule()
-	elif modify_schedule_menu_loaded == True:
-		modify_schedule()
+		if main_menu_loaded == True:
+			main_menu()
+		elif schedule_menu_loaded == True:
+			load_schedule()
+		elif modify_schedule_menu_loaded == True:
+			modify_schedule()
 
-	time.sleep(1)
-	clear_screen()
+		time.sleep(1)
+		clear_screen()
+else:
+	try:
+		tty.setcbreak(sys.stdin.fileno())
+		while running:
+
+			now = datetime.now()
+			readable = now.strftime("%I:%M:%S %p")
+			readable_current_date = now.strftime("%m/%d")
+			midnight = now.replace(hour=0, minute=0, second=0, microsecond=0)
+			elapsed = now - midnight
+			seconds_elapsed = elapsed.total_seconds()
+
+			if main_menu_loaded == True:
+				main_menu()
+			elif schedule_menu_loaded == True:
+				load_schedule()
+			elif modify_schedule_menu_loaded == True:
+				modify_schedule()
+
+			key = get_key()
+
+			try:
+				if key == 'q':
+					running = False
+				elif key == 'f' and main_menu_loaded == True:
+					load_schedule()
+				elif key == 'r' and schedule_menu_loaded == True:
+					main_menu()
+				elif key == 'e' and schedule_menu_loaded == True:
+					modify_schedule()
+				elif key == 't' and schedule_menu_loaded == True:
+					write_schedule()
+			except AttributeError:
+				pass
+
+			time.sleep(1)
+			clear_screen()
+	finally:
+		if not use_keyboard:
+			termios.tcsetattr(sys.stdin, termios.TCSADRAIN, old_settings)
