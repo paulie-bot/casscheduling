@@ -43,12 +43,12 @@ if not use_keyboard:
 			return sys.stdin.read(1)
 		return None
 
-		def ios_input(prompt=""):
-			termios.tcsetattr(sys.stdin, termios.TCSADRAIN, old_settings)
-			try:
-				return input(prompt)
-			finally:
-				tty.setcbreak(sys.stdin.fileno())
+	def ios_input(prompt=""):
+		termios.tcsetattr(sys.stdin, termios.TCSADRAIN, old_settings)
+		try:
+			return input(prompt)
+		finally:
+			tty.setcbreak(sys.stdin.fileno())
 
 if not use_keyboard:
 	old_settings = termios.tcgetattr(sys.stdin)
