@@ -544,13 +544,13 @@ else:
 			try:
 				if key == 'q':
 					running = False
-				elif key == 'f' and main_menu_loaded == True:
+				elif key == 'f' and main_menu_loaded == True and taking_input == False:
 					load_schedule()
-				elif key == 'r' and schedule_menu_loaded == True:
+				elif key == 'r' and schedule_menu_loaded == True and taking_input == False:
 					main_menu()
-				elif key == 'e' and schedule_menu_loaded == True:
+				elif key == 'e' and schedule_menu_loaded == True and taking_input == False:
 					modify_schedule()
-				elif key == 't' and schedule_menu_loaded == True:
+				elif key == 't' and schedule_menu_loaded == True and taking_input == False:
 					write_schedule()
 			except AttributeError:
 				pass
