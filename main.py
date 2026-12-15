@@ -43,6 +43,13 @@ if not use_keyboard:
 	        return sys.stdin.read(1)
 	    return None
 
+    def ios_input(prompt=""):
+	    termios.tcsetattr(sys.stdin, termios.TCSADRAIN, old_settings)
+	    try:
+	        return input(prompt)
+	    finally:
+	        tty.setcbreak(sys.stdin.fileno())
+
 if not use_keyboard:
 	old_settings = termios.tcgetattr(sys.stdin)
 
@@ -169,7 +176,7 @@ def modify_schedule():
 	global main_menu_loaded
 	global modify_schedule_menu_loaded
 	global taking_input
-	
+
 	if schedule_menu_loaded == True:
 		main_menu_loaded = False
 		schedule_menu_loaded = False
@@ -197,8 +204,11 @@ def modify_schedule():
 		print("═"*40)
 
 		taking_input = True
-		selected = input(">> ")
-
+		if use_keyboard:
+			selected = input(">> ")
+		else:
+			selected = ios_input(">> ")
+			
 		match selected:
 			case '1':
 				print("═"*40)
