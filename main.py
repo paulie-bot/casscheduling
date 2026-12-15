@@ -11,7 +11,8 @@ except:
 
 import sys
 
-keyboard = Controller()
+if use_keyboard:
+	keyboard = Controller()
 
 import sys
 
