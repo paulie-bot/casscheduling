@@ -44,11 +44,28 @@ if not use_keyboard:
 		return None
 
 	def ios_input(prompt=""):
-		termios.tcsetattr(sys.stdin, termios.TCSADRAIN, old_settings)
-		try:
-			return input(prompt)
-		finally:
-			tty.setcbreak(sys.stdin.fileno())
+    	sys.stdout.write(prompt)
+		sys.stdout.flush()
+		chars = []
+
+		while True:
+			key = get_key()
+			if not key:
+				time.sleep(0.02)
+				continue
+			if key in ('\r', '\n'):        # Enter pressed
+				sys.stdout.write('\r\n')
+				sys.stdout.flush()
+				return ''.join(chars)
+			elif key in ('\x7f', '\x08'):  # Backspace / Delete pressed
+				if chars:
+					chars.pop()
+					sys.stdout.write('\b \b')
+					sys.stdout.flush()
+			elif key.isprintable():        # Normal character
+				chars.append(key)
+				sys.stdout.write(key)
+				sys.stdout.flush()
 
 if not use_keyboard:
 	old_settings = termios.tcgetattr(sys.stdin)
