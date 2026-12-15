@@ -1,6 +1,7 @@
 from datetime import *
 import time
 import os
+import select
 try:
 	from pynput.keyboard import Controller, Key, Listener
 	use_keyboard = True
