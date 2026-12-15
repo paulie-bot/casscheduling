@@ -122,24 +122,33 @@ def setMenu():
 
 with open(resource_path('daydate.txt'), 'r') as file:
 	day = file.readlines()
+	day[0] = day[0].strip("\n")
 
 if seconds_elapsed > 52000:
 	day_over = True
 
 	if day[1] == now.strftime("%m/%d"):
+		daytoset = addDay(day[0], 1)
+		i = 2
+		while daytoset in daysoff:
+			daytoset = addDay(day[0], i)
+			i += 1
+
+		while addDay(day[0], 1) not in daysoff:
+			addDay(day[0], 1)
 		with open(resource_path('daydate.txt'), 'w') as f:
-			if day[0].strip("\n") == "A":
+			if day[0].strip("\n").strip("\n") == "A":
 				f.write("B\n")
-				f.write(addDay(day[0], 1))
-			elif day[0].strip("\n") == "B":
+				f.write()
+			elif day[0].strip("\n").strip("\n") == "B":
 				f.write("C\n")
-				f.write(addDay(day[0], 1))
-			elif day[0].strip("\n") == "C":
+				f.write(daytoset)
+			elif day[0].strip("\n").strip("\n") == "C":
 				f.write("D\n")
-				f.write(addDay(day[0], 1))
-			if day[0].strip("\n") == "D":
+				f.write(daytoset)
+			if day[0].strip("\n").strip("\n") == "D":
 				f.write("A\n")
-				f.write(addDay(day[0], 1))
+				f.write(daytoset)
 
 if seconds_elapsed < int(returnSecondsAt(7, 40, 0)):
 	day_over = True
@@ -226,144 +235,143 @@ def modify_schedule():
 		else:
 			selected = ios_input(">> ")
 
-		match selected:
-			case '1':
-				print("═"*40)
-				print("What would you like to change it to (Period 1)?")
-				print("═"*40)
+		if selected == '1':
+			print("═"*40)
+			print("What would you like to change it to (Period 1)?")
+			print("═"*40)
 
-				if use_keyboard:
-					change = input(">> ")
-				else:
-					change = ios_input(">> ")
+			if use_keyboard:
+				change = input(">> ")
+			else:
+				change = ios_input(">> ")
 
-				schedule[0] = change
-			case '2':
-				print("═"*40)
-				print("What would you like to change it to (Period 2)?")
-				print("═"*40)
+			schedule[0] = change
+		elif selected == '2':
+			print("═"*40)
+			print("What would you like to change it to (Period 2)?")
+			print("═"*40)
 
-				if use_keyboard:
-					change = input(">> ")
-				else:
-					change = ios_input(">> ")
+			if use_keyboard:
+				change = input(">> ")
+			else:
+				change = ios_input(">> ")
 
-				schedule[1] = change
-			case '3':
-				print("═"*40)
-				print("What would you like to change it to (Period 3)?")
-				print("═"*40)
-				if use_keyboard:
-					change = input(">> ")
-				else:
-					change = ios_input(">> ")
+			schedule[1] = change
+		elif selected == '3':
+			print("═"*40)
+			print("What would you like to change it to (Period 3)?")
+			print("═"*40)
+			if use_keyboard:
+				change = input(">> ")
+			else:
+				change = ios_input(">> ")
 
-				schedule[2] = change
-			case '4':
-				print("═"*40)
-				print("What would you like to change it to (Period 4)?")
-				print("═"*40)
+			schedule[2] = change
+		elif selected == '4':
+			print("═"*40)
+			print("What would you like to change it to (Period 4)?")
+			print("═"*40)
 
-				if use_keyboard:
-					change = input(">> ")
-				else:
-					change = ios_input(">> ")
+			if use_keyboard:
+				change = input(">> ")
+			else:
+				change = ios_input(">> ")
 
-				schedule[3] = change
-			case '5':
-				print("═"*40)
-				print("What would you like to change it to (Period 5)?")
-				print("═"*40)
+			schedule[3] = change
+		elif selected == '5':
+			print("═"*40)
+			print("What would you like to change it to (Period 5)?")
+			print("═"*40)
 
-				if use_keyboard:
-					change = input(">> ")
-				else:
-					change = ios_input(">> ")
+			if use_keyboard:
+				change = input(">> ")
+			else:
+				change = ios_input(">> ")
 
-				schedule[4] = change
-			case '6':
-				print("═"*40)
-				print("What would you like to change it to (Period 6)?")
-				print("═"*40)
+			schedule[4] = change
+		elif selected == '6':
+			print("═"*40)
+			print("What would you like to change it to (Period 6)?")
+			print("═"*40)
 
-				if use_keyboard:
-					change = input(">> ")
-				else:
-					change = ios_input(">> ")
+			if use_keyboard:
+				change = input(">> ")
+			else:
+				change = ios_input(">> ")
 
-				schedule[5] = change
-			case '7':
-				print("═"*40)
-				print("What would you like to change it to (Period 7)?")
-				print("═"*40)
+			schedule[5] = change
+		elif selected == '7':
+			print("═"*40)
+			print("What would you like to change it to (Period 7)?")
+			print("═"*40)
 
-				if use_keyboard:
-					change = input(">> ")
-				else:
-					change = ios_input(">> ")
+			if use_keyboard:
+				change = input(">> ")
+			else:
+				change = ios_input(">> ")
 
-				schedule[6] = change
-			case '8':
-				print("═"*40)
-				print("What would you like to change it to (Period 8)?")
-				print("═"*40)
+			schedule[6] = change
+		elif selected == '8':
+			print("═"*40)
+			print("What would you like to change it to (Period 8)?")
+			print("═"*40)
 
-				if use_keyboard:
-					change = input(">> ")
-				else:
-					change = ios_input(">> ")
+			if use_keyboard:
+				change = input(">> ")
+			else:
+				change = ios_input(">> ")
 
-				schedule[7] = change
-			case '9':
-				print("═"*40)
-				print("What would you like to change it to (Lunch A Day)?")
-				print("═"*40)
+			schedule[7] = change
+		elif selected == '9':
+			print("═"*40)
+			print("What would you like to change it to (Lunch A Day)?")
+			print("═"*40)
 
-				if use_keyboard:
-					change = input(">> ")
-				else:
-					change = ios_input(">> ")
+			if use_keyboard:
+				change = input(">> ")
+			else:
+				change = ios_input(">> ")
 
-				schedule[8] = change
-			case '10':
-				print("═"*40)
-				print("What would you like to change it to (Lunch B Day)?")
-				print("═"*40)
+			schedule[8] = change
+		elif selected == '10':
+			print("═"*40)
+			print("What would you like to change it to (Lunch B Day)?")
+			print("═"*40)
 
-				if use_keyboard:
-					change = input(">> ")
-				else:
-					change = ios_input(">> ")
+			if use_keyboard:
+				change = input(">> ")
+			else:
+				change = ios_input(">> ")
 
-				schedule[9] = change
-			case '11':
-				print("═"*40)
-				print("What would you like to change it to (Lunch C Day)?")
-				print("═"*40)
+			schedule[9] = change
+		elif selected == '11':
+			print("═"*40)
+			print("What would you like to change it to (Lunch C Day)?")
+			print("═"*40)
 
-				if use_keyboard:
-					change = input(">> ")
-				else:
-					change = ios_input(">> ")
+			if use_keyboard:
+				change = input(">> ")
+			else:
+				change = ios_input(">> ")
 
-				schedule[10] = change
-			case '12':
-				print("═"*40)
-				print("What would you like to change it to (Lunch D Day)?")
-				print("═"*40)
-				
-				if use_keyboard:
-					change = input(">> ")
-				else:
-					change = ios_input(">> ")
+			schedule[10] = change
+		elif selected == '12':
+			print("═"*40)
+			print("What would you like to change it to (Lunch D Day)?")
+			print("═"*40)
 
-				schedule[11] = change
-			case 'R':
-				taking_input = False
-				main_menu()
-			case 'r':
-				taking_input = False
-				main_menu()
+			if use_keyboard:
+				change = input(">> ")
+			else:
+				change = ios_input(">> ")
+
+			schedule[11] = change
+		elif selected == 'R':
+			taking_input = False
+			main_menu()
+		elif selected == 'r':
+			taking_input = False
+			main_menu()
 
 		main_menu_loaded = True
 		schedule_menu_loaded = False
@@ -389,6 +397,7 @@ def main_menu():
 		global elapsed
 		global seconds_elapsed
 		global listener
+		global day
 
 		main_menu_loaded = True
 		schedule_menu_loaded = False
@@ -412,7 +421,14 @@ def main_menu():
 			print(f"Day: {day[0].strip("\n")}")
 			if seconds_elapsed > returnSecondsAt(7, 40, 0) and seconds_elapsed < returnSecondsAt(8, 38, 0):
 				print("═"*40)
-				print(f"Block 1: {timedelta(seconds=int(returnSecondsAt(8, 38, 0) - returnSecondsSince(7, 40, 0)))} left in block")
+				if day[0].strip("\n") == "A":
+					print(f"Block 1 ({schedule[0]}): {timedelta(seconds=int(returnSecondsAt(8, 38, 0) - returnSecondsSince(7, 40, 0)))} left in block")
+				elif day[0].strip("\n") == "B":
+					print(f"Block 1 ({schedule[3]}): {timedelta(seconds=int(returnSecondsAt(8, 38, 0) - returnSecondsSince(7, 40, 0)))} left in block")
+				elif day[0].strip("\n") == "C":
+					print(f"Block 1 ({schedule[2]}): {timedelta(seconds=int(returnSecondsAt(8, 38, 0) - returnSecondsSince(7, 40, 0)))} left in block")
+				elif day[0].strip("\n") == "D":
+					print(f"Block 1 ({schedule[2]}): {timedelta(seconds=int(returnSecondsAt(8, 38, 0) - returnSecondsSince(7, 40, 0)))} left in block")
 				print("═"*40)
 			elif seconds_elapsed > returnSecondsAt(8, 38, 0) and seconds_elapsed < returnSecondsAt(8, 43, 0):
 				print("═"*40)
@@ -420,29 +436,43 @@ def main_menu():
 				print("═"*40)
 			elif seconds_elapsed > returnSecondsAt(8, 47, 0) and seconds_elapsed < returnSecondsAt(9, 45, 0):
 				print("═"*40)
-				print(f"Block 2: {timedelta(seconds=int(returnSecondsAt(9, 45, 0) - returnSecondsSince(8, 47, 0)))} left in block")
+				if day[0].strip("\n").strip("\n") == "A":
+					print(f"Block 2 ({schedule[1]}): {timedelta(seconds=int(returnSecondsAt(9, 45, 0) - returnSecondsSince(8, 47, 0)))} left in block")
+				elif day[0].strip("\n") == "B":
+					print(f"Block 2 ({schedule[0]}): {timedelta(seconds=int(returnSecondsAt(9, 45, 0) - returnSecondsSince(8, 47, 0)))} left in block")
+				elif day[0].strip("\n") == "B":
+					print(f"Block 2 ({schedule[3]}): {timedelta(seconds=int(returnSecondsAt(9, 45, 0) - returnSecondsSince(8, 47, 0)))} left in block")
+				elif day[0].strip("\n") == "D":
+					print(f"Block 2 ({schedule[2]}): {timedelta(seconds=int(returnSecondsAt(9, 45, 0) - returnSecondsSince(8, 47, 0)))} left in block")
 				print("═"*40)
 			elif seconds_elapsed > returnSecondsAt(9, 49, 0) and seconds_elapsed < returnSecondsAt(10, 47, 0):
 				print("═"*40)
-				print(f"Block 3: {timedelta(seconds=int(returnSecondsAt(10, 47, 0) - returnSecondsSince(9, 49, 0)))} left in block")
+				if day[0].strip("\n") == "A":
+					print(f"Block 3 ({schedule[2]}): {timedelta(seconds=int(returnSecondsAt(10, 47, 0) - returnSecondsSince(9, 49, 0)))} left in block")
+				elif day[0].strip("\n") == "B":
+					print(f"Block 3 ({schedule[1]}): {timedelta(seconds=int(returnSecondsAt(10, 47, 0) - returnSecondsSince(9, 49, 0)))} left in block")
+				if day[0].strip("\n") == "C":
+					print(f"Block 3 ({schedule[0]}): {timedelta(seconds=int(returnSecondsAt(10, 47, 0) - returnSecondsSince(9, 49, 0)))} left in block")
+				if day[0].strip("\n") == "C":
+					print(f"Block 3 ({schedule[3]}): {timedelta(seconds=int(returnSecondsAt(10, 47, 0) - returnSecondsSince(9, 49, 0)))} left in block")
 				print("═"*40)
 			elif seconds_elapsed > returnSecondsAt(9, 49, 0) and seconds_elapsed < returnSecondsAt(10, 47, 0):
-				if day[0] == "A":
+				if day[0].strip("\n") == "A":
 					if schedule[8] == "1" and returnSecondsSince(11, 23, 0) < 0:
 						print("═"*40)
 						print(f"Lunch 1: {timedelta(seconds=int(returnSecondsAt(11, 23, 0) - returnSecondsSince(10, 51, 0)))} left in block")
 						print("═"*40)
 					elif schedule[8] == "1" and returnSecondsSince(11, 23, 0) > 0:
 						print("═"*40)
-						print(f"Block 4: {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(11, 27, 0)))} left in block")
+						print(f"Block 4 ({schedule[4]}): {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(11, 27, 0)))} left in block")
 						print("═"*40)
 					elif schedule[8] == "2" and returnSecondsSince(11, 27, 0) < 0:
 						print("═"*40)
-						print(f"Block 4: {timedelta(seconds=int(returnSecondsAt(11, 23, 0) - returnSecondsSince(10, 51, 0)))} left in block")
+						print(f"Block 4 ({schedule[4]}): {timedelta(seconds=int(returnSecondsAt(11, 23, 0) - returnSecondsSince(10, 51, 0)))} left in block")
 						print("═"*40)
 					elif schedule[8] == "2" and returnSecondsSince(11, 55, 0) > 0:
 						print("═"*40)
-						print(f"Block 4: {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(11, 57, 0)))} left in block")
+						print(f"Block 4 ({schedule[4]}): {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(11, 57, 0)))} left in block")
 						print("═"*40)
 					elif schedule[8] == "2" and returnSecondsSince(11, 23, 0) > 0 and returnSecondsSince(11, 55, 0) < 0:
 						print("═"*40)
@@ -450,28 +480,28 @@ def main_menu():
 						print("═"*40)
 					elif schedule[8] == "3" and returnSecondsSince(11, 55, 0) < 0:
 						print("═"*40)
-						print(f"Block 4: {timedelta(seconds=int(returnSecondsAt(11, 55, 0) - returnSecondsSince(10, 51, 0)))} left in block")
+						print(f"Block 4 ({schedule[4]}): {timedelta(seconds=int(returnSecondsAt(11, 55, 0) - returnSecondsSince(10, 51, 0)))} left in block")
 						print("═"*40)
 					elif schedule[8] == "3" and returnSecondsSince(11, 55, 0) > 0:
 						print("═"*40)
 						print(f"Lunch 3: {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(11, 55, 0)))} left in block")
 						print("═"*40)
-				elif day[0] == "B":
+				elif day[0].strip("\n") == "B":
 					if schedule[9] == "1" and returnSecondsSince(11, 23, 0) < 0:
 						print("═"*40)
 						print(f"Lunch 1: {timedelta(seconds=int(returnSecondsAt(11, 23, 0) - returnSecondsSince(10, 51, 0)))} left in block")
 						print("═"*40)
 					elif schedule[9] == "1" and returnSecondsSince(11, 23, 0) > 0:
 						print("═"*40)
-						print(f"Block 4: {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(11, 27, 0)))} left in block")
+						print(f"Block 4 ({schedule[7]}): {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(11, 27, 0)))} left in block")
 						print("═"*40)
 					elif schedule[9] == "2" and returnSecondsSince(11, 27, 0) < 0:
 						print("═"*40)
-						print(f"Block 4: {timedelta(seconds=int(returnSecondsAt(11, 23, 0) - returnSecondsSince(10, 51, 0)))} left in block")
+						print(f"Block 4 ({schedule[7]}): {timedelta(seconds=int(returnSecondsAt(11, 23, 0) - returnSecondsSince(10, 51, 0)))} left in block")
 						print("═"*40)
 					elif schedule[9] == "2" and returnSecondsSince(11, 55, 0) > 0:
 						print("═"*40)
-						print(f"Block 4: {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(11, 57, 0)))} left in block")
+						print(f"Block 4 ({schedule[7]}): {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(11, 57, 0)))} left in block")
 						print("═"*40)
 					elif schedule[9] == "2" and returnSecondsSince(11, 23, 0) > 0 and returnSecondsSince(11, 55, 0) < 0:
 						print("═"*40)
@@ -479,28 +509,28 @@ def main_menu():
 						print("═"*40)
 					elif schedule[9] == "3" and returnSecondsSince(11, 55, 0) < 0:
 						print("═"*40)
-						print(f"Block 4: {timedelta(seconds=int(returnSecondsAt(11, 55, 0) - returnSecondsSince(10, 51, 0)))} left in block")
+						print(f"Block 4 ({schedule[7]}): {timedelta(seconds=int(returnSecondsAt(11, 55, 0) - returnSecondsSince(10, 51, 0)))} left in block")
 						print("═"*40)
 					elif schedule[9] == "3" and returnSecondsSince(11, 55, 0) > 0:
 						print("═"*40)
 						print(f"Lunch 3: {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(11, 55, 0)))} left in block")
 						print("═"*40)
-				elif day[0] == "C":
+				elif day[0].strip("\n") == "C":
 					if schedule[10] == "1" and returnSecondsSince(11, 23, 0) < 0:
 						print("═"*40)
 						print(f"Lunch 1: {timedelta(seconds=int(returnSecondsAt(11, 23, 0) - returnSecondsSince(10, 51, 0)))} left in block")
 						print("═"*40)
 					elif schedule[10] == "1" and returnSecondsSince(11, 23, 0) > 0:
 						print("═"*40)
-						print(f"Block 4: {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(11, 27, 0)))} left in block")
+						print(f"Block 4 ({schedule[6]}): {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(11, 27, 0)))} left in block")
 						print("═"*40)
 					elif schedule[10] == "2" and returnSecondsSince(11, 27, 0) < 0:
 						print("═"*40)
-						print(f"Block 4: {timedelta(seconds=int(returnSecondsAt(11, 23, 0) - returnSecondsSince(10, 51, 0)))} left in block")
+						print(f"Block 4 ({schedule[6]}): {timedelta(seconds=int(returnSecondsAt(11, 23, 0) - returnSecondsSince(10, 51, 0)))} left in block")
 						print("═"*40)
 					elif schedule[10] == "2" and returnSecondsSince(11, 55, 0) > 0:
 						print("═"*40)
-						print(f"Block 4: {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(11, 57, 0)))} left in block")
+						print(f"Block 4 ({schedule[6]}): {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(11, 57, 0)))} left in block")
 						print("═"*40)
 					elif schedule[10] == "2" and returnSecondsSince(11, 23, 0) > 0 and returnSecondsSince(11, 55, 0) < 0:
 						print("═"*40)
@@ -508,28 +538,28 @@ def main_menu():
 						print("═"*40)
 					elif schedule[10] == "3" and returnSecondsSince(11, 55, 0) < 0:
 						print("═"*40)
-						print(f"Block 4: {timedelta(seconds=int(returnSecondsAt(11, 55, 0) - returnSecondsSince(10, 51, 0)))} left in block")
+						print(f"Block 4 ({schedule[6]}): {timedelta(seconds=int(returnSecondsAt(11, 55, 0) - returnSecondsSince(10, 51, 0)))} left in block")
 						print("═"*40)
 					elif schedule[10] == "3" and returnSecondsSince(11, 55, 0) > 0:
 						print("═"*40)
 						print(f"Lunch 3: {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(11, 55, 0)))} left in block")
 						print("═"*40)
-				elif day[0] == "D":
+				elif day[0].strip("\n") == "D":
 					if schedule[11] == "1" and returnSecondsSince(11, 23, 0) < 0:
 						print("═"*40)
 						print(f"Lunch 1: {timedelta(seconds=int(returnSecondsAt(11, 23, 0) - returnSecondsSince(10, 51, 0)))} left in block")
 						print("═"*40)
 					elif schedule[11] == "1" and returnSecondsSince(11, 23, 0) > 0:
 						print("═"*40)
-						print(f"Block 4: {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(11, 27, 0)))} left in block")
+						print(f"Block 4 ({schedule[5]}): {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(11, 27, 0)))} left in block")
 						print("═"*40)
 					elif schedule[11] == "2" and returnSecondsSince(11, 27, 0) < 0:
 						print("═"*40)
-						print(f"Block 4: {timedelta(seconds=int(returnSecondsAt(11, 23, 0) - returnSecondsSince(10, 51, 0)))} left in block")
+						print(f"Block 4 ({schedule[5]}): {timedelta(seconds=int(returnSecondsAt(11, 23, 0) - returnSecondsSince(10, 51, 0)))} left in block")
 						print("═"*40)
 					elif schedule[11] == "2" and returnSecondsSince(11, 55, 0) > 0:
 						print("═"*40)
-						print(f"Block 4: {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(11, 57, 0)))} left in block")
+						print(f"Block 4 ({schedule[5]}): {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(11, 57, 0)))} left in block")
 						print("═"*40)
 					elif schedule[11] == "2" and returnSecondsSince(11, 23, 0) > 0 and returnSecondsSince(11, 55, 0) < 0:
 						print("═"*40)
@@ -537,12 +567,100 @@ def main_menu():
 						print("═"*40)
 					elif schedule[11] == "3" and returnSecondsSince(11, 55, 0) < 0:
 						print("═"*40)
-						print(f"Block 4: {timedelta(seconds=int(returnSecondsAt(11, 55, 0) - returnSecondsSince(10, 51, 0)))} left in block")
+						print(f"Block 4 ({schedule[5]}): {timedelta(seconds=int(returnSecondsAt(11, 55, 0) - returnSecondsSince(10, 51, 0)))} left in block")
 						print("═"*40)
 					elif schedule[11] == "3" and returnSecondsSince(11, 55, 0) > 0:
 						print("═"*40)
 						print(f"Lunch 3: {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(11, 55, 0)))} left in block")
 						print("═"*40)
+			elif seconds_elapsed < returnSecondsAt(1, 29, 0) and seconds_elapsed > returnSecondsAt(12, 31, 0):
+				print("═"*40)
+				if day[0].strip("\n") == "A":
+					print(f"Block 5 ({schedule[5]}): {timedelta(seconds=int(returnSecondsAt(1, 29, 0) - returnSecondsSince(12, 31, 0)))} left in block")
+				elif day[0].strip("\n") == "B":
+					print(f"Block 5 ({schedule[4]}): {timedelta(seconds=int(returnSecondsAt(1, 29, 0) - returnSecondsSince(12, 31, 0)))} left in block")
+				elif day[0].strip("\n") == "C":
+					print(f"Block 5 ({schedule[8]}): {timedelta(seconds=int(returnSecondsAt(1, 29, 0) - returnSecondsSince(12, 31, 0)))} left in block")
+				elif day[0].strip("\n") == "D":
+					print(f"Block 5 ({schedule[7]}): {timedelta(seconds=int(returnSecondsAt(1, 29, 0) - returnSecondsSince(12, 31, 0)))} left in block")
+				print("═"*40)
+			elif seconds_elapsed > returnSecondsAt(1, 29, 0) and seconds_elapsed < returnSecondsAt(2, 31, 0):
+				print("═"*40)
+				if day[0].strip("\n") == "A":
+					print(f"Block 6: {timedelta(seconds=int(returnSecondsAt(2, 31, 0) - returnSecondsSince(1, 33, 0)))} left in block")
+				elif day[0].strip("\n") == "B":
+					print(f"Block 6: {timedelta(seconds=int(returnSecondsAt(2, 31, 0) - returnSecondsSince(1, 33, 0)))} left in block")
+				elif day[0].strip("\n") == "C":
+					print(f"Block 6: {timedelta(seconds=int(returnSecondsAt(2, 31, 0) - returnSecondsSince(1, 33, 0)))} left in block")
+				elif day[0].strip("\n") == "D":
+					print(f"Block 6: {timedelta(seconds=int(returnSecondsAt(2, 31, 0) - returnSecondsSince(1, 33, 0)))} left in block")
+				print("═"*40)
+		print("Tomorrows Agenda:")
+		if day[0].strip("\n") == "A":
+			print(f"Block 1 - {schedule[0]}")
+			print(f"Block 2 - {schedule[1]}")
+			print(f"Block 3 - {schedule[2]}")
+			if schedule[8] == "1":
+				print(f"Lunch 1")
+				print(f"Block 4 - {schedule[4]}")
+			elif schedule[8] == "2":
+				print(f"Lunch 2")
+				print(f"Block 4 - {schedule[4]}")
+				print(f"Lunch 2")
+			elif schedule[8] == "3":
+				print(f"Block 4 - {schedule[4]}")
+				print(f"Lunch 3")
+			print(f"Block 5 - {schedule[5]}")
+			print(f"Block 6 - {schedule[6]}")
+		elif day[0].strip("\n") == "B":
+			print(f"Block 1 - {schedule[3]}")
+			print(f"Block 2 - {schedule[0]}")
+			print(f"Block 3 - {schedule[1]}")
+			if schedule[8] == "1":
+				print(f"Lunch 1")
+				print(f"Block 4 - {schedule[7]}")
+			elif schedule[8] == "2":
+				print(f"Lunch 2")
+				print(f"Block 4 - {schedule[7]}")
+				print(f"Lunch 2")
+			elif schedule[8] == "3":
+				print(f"Block 4 - {schedule[7]}")
+				print(f"Lunch 3")
+			print(f"Block 5 - {schedule[4]}")
+			print(f"Block 6 - {schedule[5]}")
+		elif day[0].strip("\n") == "C":
+			print(f"Block 1 - {schedule[2]}")
+			print(f"Block 2 - {schedule[3]}")
+			print(f"Block 3 - {schedule[0]}")
+			if schedule[8] == "1":
+				print(f"Lunch 1")
+				print(f"Block 4 - {schedule[6]}")
+			elif schedule[8] == "2":
+				print(f"Lunch 2")
+				print(f"Block 4 - {schedule[6]}")
+				print(f"Lunch 2")
+			elif schedule[8] == "3":
+				print(f"Block 4 - {schedule[6]}")
+				print(f"Lunch 3")
+			print(f"Block 5 - {schedule[7]}")
+			print(f"Block 6 - {schedule[4]}")
+		elif day[0].strip("\n") == "D":
+			print(f"Block 1 - {schedule[1]}")
+			print(f"Block 2 - {schedule[2]}")
+			print(f"Block 3 - {schedule[3]}")
+			if schedule[8] == "1":
+				print(f"Lunch 1")
+				print(f"Block 4 - {schedule[5]}")
+			elif schedule[8] == "2":
+				print(f"Lunch 2")
+				print(f"Block 4 - {schedule[5]}")
+				print(f"Lunch 2")
+			elif schedule[8] == "3":
+				print(f"Block 4 - {schedule[5]}")
+				print(f"Lunch 3")
+			print(f"Block 5 - {schedule[6]}")
+			print(f"Block 6 - {schedule[7]}")
+		print("═"*40)	
 		print("F: Schedule Menu")
 		print("Q: Exit Program")
 		print("═"*40)
