@@ -39,16 +39,16 @@ def resource_path(relative_path):
 
 if not use_keyboard:
 	def get_key():
-	    if select.select([sys.stdin], [], [], 0) == ([sys.stdin], [], []):
-	        return sys.stdin.read(1)
-	    return None
+		if select.select([sys.stdin], [], [], 0) == ([sys.stdin], [], []):
+			return sys.stdin.read(1)
+		return None
 
-    def ios_input(prompt=""):
-	    termios.tcsetattr(sys.stdin, termios.TCSADRAIN, old_settings)
-	    try:
-	        return input(prompt)
-	    finally:
-	        tty.setcbreak(sys.stdin.fileno())
+		def ios_input(prompt=""):
+			termios.tcsetattr(sys.stdin, termios.TCSADRAIN, old_settings)
+			try:
+				return input(prompt)
+			finally:
+				tty.setcbreak(sys.stdin.fileno())
 
 if not use_keyboard:
 	old_settings = termios.tcgetattr(sys.stdin)
@@ -208,7 +208,7 @@ def modify_schedule():
 			selected = input(">> ")
 		else:
 			selected = ios_input(">> ")
-			
+
 		match selected:
 			case '1':
 				print("═"*40)
