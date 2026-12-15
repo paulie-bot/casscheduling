@@ -6,14 +6,12 @@ try:
 	use_keyboard = True
 except OSError:
 	use_keyboard = False
-<<<<<<< HEAD
 	import tty
 	import termios
 
 import sys
 
 keyboard = Controller()
-=======
 
 import sys
 
@@ -31,7 +29,6 @@ def on_press(key):
 with keyboard.Listener(on_press=on_press) as listener:
     listener.join()
 """
->>>>>>> 7508e10ff4a36447931263a561bb1cc74b61cf39
 
 #whatever google told me to use to make sure pyinstaller doesnt fuck up file reading post compilation
 def resource_path(relative_path):
