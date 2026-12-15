@@ -44,7 +44,7 @@ if not use_keyboard:
 		return None
 
 	def ios_input(prompt=""):
-    	sys.stdout.write(prompt)
+		sys.stdout.write(prompt)
 		sys.stdout.flush()
 		chars = []
 
