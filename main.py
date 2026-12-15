@@ -4,7 +4,7 @@ import os
 try:
 	from pynput.keyboard import Controller, Key, Listener
 	use_keyboard = True
-except OSError:
+except:
 	use_keyboard = False
 	import tty
 	import termios
