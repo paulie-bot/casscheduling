@@ -231,84 +231,84 @@ def modify_schedule():
 				print("═"*40)
 				print("What would you like to change it to (Period 1)?")
 				print("═"*40)
-				change = input(">> ")
+				change = ios_input(">> ")
 
 				schedule[0] = change
 			case '2':
 				print("═"*40)
 				print("What would you like to change it to (Period 2)?")
 				print("═"*40)
-				change = input(">> ")
+				change = ios_input(">> ")
 
 				schedule[1] = change
 			case '3':
 				print("═"*40)
 				print("What would you like to change it to (Period 3)?")
 				print("═"*40)
-				change = input(">> ")
+				change = ios_input(">> ")
 
 				schedule[2] = change
 			case '4':
 				print("═"*40)
 				print("What would you like to change it to (Period 4)?")
 				print("═"*40)
-				change = input(">> ")
+				change = ios_input(">> ")
 
 				schedule[3] = change
 			case '5':
 				print("═"*40)
 				print("What would you like to change it to (Period 5)?")
 				print("═"*40)
-				change = input(">> ")
+				change = ios_input(">> ")
 
 				schedule[4] = change
 			case '6':
 				print("═"*40)
 				print("What would you like to change it to (Period 6)?")
 				print("═"*40)
-				change = input(">> ")
+				change = ios_input(">> ")
 
 				schedule[5] = change
 			case '7':
 				print("═"*40)
 				print("What would you like to change it to (Period 7)?")
 				print("═"*40)
-				change = input(">> ")
+				change = ios_input(">> ")
 
 				schedule[6] = change
 			case '8':
 				print("═"*40)
 				print("What would you like to change it to (Period 8)?")
 				print("═"*40)
-				change = input(">> ")
+				change = ios_input(">> ")
 
 				schedule[7] = change
 			case '9':
 				print("═"*40)
 				print("What would you like to change it to (Lunch A Day)?")
 				print("═"*40)
-				change = input(">> ")
+				change = ios_input(">> ")
 
 				schedule[8] = change
 			case '10':
 				print("═"*40)
 				print("What would you like to change it to (Lunch B Day)?")
 				print("═"*40)
-				change = input(">> ")
+				change = ios_input(">> ")
 
 				schedule[9] = change
 			case '11':
 				print("═"*40)
 				print("What would you like to change it to (Lunch C Day)?")
 				print("═"*40)
-				change = input(">> ")
+				change = ios_input(">> ")
 
 				schedule[10] = change
 			case '12':
 				print("═"*40)
 				print("What would you like to change it to (Lunch D Day)?")
 				print("═"*40)
-				change = input(">> ")
+				change = ios_input(">> ")
 
 				schedule[11] = change
 			case 'R':
