@@ -168,7 +168,8 @@ def modify_schedule():
 	global schedule_menu_loaded
 	global main_menu_loaded
 	global modify_schedule_menu_loaded
-
+	global taking_input
+	
 	if schedule_menu_loaded == True:
 		main_menu_loaded = False
 		schedule_menu_loaded = False
