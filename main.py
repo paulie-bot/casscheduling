@@ -128,18 +128,18 @@ if seconds_elapsed > 52000:
 	day_over = True
 
 	if day[1] == now.strftime("%m/%d"):
+		print('here')
 		daytoset = addDay(day[0], 1)
-		i = 2
+		i = 1
 		while daytoset in daysoff:
 			daytoset = addDay(day[0], i)
 			i += 1
+			print('here')
 
-		while addDay(day[0], 1) not in daysoff:
-			addDay(day[0], 1)
 		with open(resource_path('daydate.txt'), 'w') as f:
 			if day[0].strip("\n").strip("\n") == "A":
 				f.write("B\n")
-				f.write()
+				f.write(daytoset)
 			elif day[0].strip("\n").strip("\n") == "B":
 				f.write("C\n")
 				f.write(daytoset)
@@ -175,8 +175,18 @@ def load_schedule():
 		modify_schedule_menu_loaded = False
 
 		print("═"*40)
-		for i in range(len(schedule)):
-			print(f"Block {i+1}: {schedule[i]}")
+		print(f"Period 1: {schedule[0]}")
+		print(f"Period 2: {schedule[1]}")
+		print(f"Period 3: {schedule[2]}")
+		print(f"Period 4: {schedule[3]}")
+		print(f"Period 5: {schedule[4]}")
+		print(f"Period 6: {schedule[5]}")
+		print(f"Period 7: {schedule[6]}")
+		print(f"Period 8: {schedule[7]}")
+		print(f"A Day Lunch: {schedule[8]}")
+		print(f"B Day Lunch: {schedule[9]}")
+		print(f"C Day Lunch: {schedule[10]}")
+		print(f"D Day Lunch: {schedule[11]}")
 		print("═"*40)
 		print("E: Create Schedule")
 		print("T: Write Current Schedule")
@@ -422,13 +432,13 @@ def main_menu():
 			if seconds_elapsed > returnSecondsAt(7, 40, 0) and seconds_elapsed < returnSecondsAt(8, 38, 0):
 				print("═"*40)
 				if day[0].strip("\n") == "A":
-					print(f"Block 1 ({schedule[0]}): {timedelta(seconds=int(returnSecondsAt(8, 38, 0) - returnSecondsSince(7, 40, 0)))} left in block")
+					print(f"Block 1 ({schedule[0]}): {timedelta(seconds=int(returnSecondsAt(8, 38, 0) - returnSecondsSince(0, 0, 0)))} left in block")
 				elif day[0].strip("\n") == "B":
-					print(f"Block 1 ({schedule[3]}): {timedelta(seconds=int(returnSecondsAt(8, 38, 0) - returnSecondsSince(7, 40, 0)))} left in block")
+					print(f"Block 1 ({schedule[3]}): {timedelta(seconds=int(returnSecondsAt(8, 38, 0) - returnSecondsSince(0, 0, 0)))} left in block")
 				elif day[0].strip("\n") == "C":
-					print(f"Block 1 ({schedule[2]}): {timedelta(seconds=int(returnSecondsAt(8, 38, 0) - returnSecondsSince(7, 40, 0)))} left in block")
+					print(f"Block 1 ({schedule[2]}): {timedelta(seconds=int(returnSecondsAt(8, 38, 0) - returnSecondsSince(0, 0, 0)))} left in block")
 				elif day[0].strip("\n") == "D":
-					print(f"Block 1 ({schedule[2]}): {timedelta(seconds=int(returnSecondsAt(8, 38, 0) - returnSecondsSince(7, 40, 0)))} left in block")
+					print(f"Block 1 ({schedule[2]}): {timedelta(seconds=int(returnSecondsAt(8, 38, 0) - returnSecondsSince(0, 0, 0)))} left in block")
 				print("═"*40)
 			elif seconds_elapsed > returnSecondsAt(8, 38, 0) and seconds_elapsed < returnSecondsAt(8, 43, 0):
 				print("═"*40)
@@ -437,24 +447,24 @@ def main_menu():
 			elif seconds_elapsed > returnSecondsAt(8, 47, 0) and seconds_elapsed < returnSecondsAt(9, 45, 0):
 				print("═"*40)
 				if day[0].strip("\n").strip("\n") == "A":
-					print(f"Block 2 ({schedule[1]}): {timedelta(seconds=int(returnSecondsAt(9, 45, 0) - returnSecondsSince(8, 47, 0)))} left in block")
+					print(f"Block 2 ({schedule[1]}): {timedelta(seconds=int(returnSecondsAt(9, 45, 0) - returnSecondsSince(0, 0, 0)))} left in block")
 				elif day[0].strip("\n") == "B":
-					print(f"Block 2 ({schedule[0]}): {timedelta(seconds=int(returnSecondsAt(9, 45, 0) - returnSecondsSince(8, 47, 0)))} left in block")
+					print(f"Block 2 ({schedule[0]}): {timedelta(seconds=int(returnSecondsAt(9, 45, 0) - returnSecondsSince(0, 0, 0)))} left in block")
 				elif day[0].strip("\n") == "B":
-					print(f"Block 2 ({schedule[3]}): {timedelta(seconds=int(returnSecondsAt(9, 45, 0) - returnSecondsSince(8, 47, 0)))} left in block")
+					print(f"Block 2 ({schedule[3]}): {timedelta(seconds=int(returnSecondsAt(9, 45, 0) - returnSecondsSince(0, 0, 0)))} left in block")
 				elif day[0].strip("\n") == "D":
-					print(f"Block 2 ({schedule[2]}): {timedelta(seconds=int(returnSecondsAt(9, 45, 0) - returnSecondsSince(8, 47, 0)))} left in block")
+					print(f"Block 2 ({schedule[2]}): {timedelta(seconds=int(returnSecondsAt(9, 45, 0) - returnSecondsSince(0, 0, 0)))} left in block")
 				print("═"*40)
 			elif seconds_elapsed > returnSecondsAt(9, 49, 0) and seconds_elapsed < returnSecondsAt(10, 47, 0):
 				print("═"*40)
 				if day[0].strip("\n") == "A":
-					print(f"Block 3 ({schedule[2]}): {timedelta(seconds=int(returnSecondsAt(10, 47, 0) - returnSecondsSince(9, 49, 0)))} left in block")
+					print(f"Block 3 ({schedule[2]}): {timedelta(seconds=int(returnSecondsAt(10, 47, 0) - returnSecondsSince(0, 0, 0)))} left in block")
 				elif day[0].strip("\n") == "B":
-					print(f"Block 3 ({schedule[1]}): {timedelta(seconds=int(returnSecondsAt(10, 47, 0) - returnSecondsSince(9, 49, 0)))} left in block")
+					print(f"Block 3 ({schedule[1]}): {timedelta(seconds=int(returnSecondsAt(10, 47, 0) - returnSecondsSince(0, 0, 0)))} left in block")
 				if day[0].strip("\n") == "C":
-					print(f"Block 3 ({schedule[0]}): {timedelta(seconds=int(returnSecondsAt(10, 47, 0) - returnSecondsSince(9, 49, 0)))} left in block")
+					print(f"Block 3 ({schedule[0]}): {timedelta(seconds=int(returnSecondsAt(10, 47, 0) - returnSecondsSince(0, 0, 0)))} left in block")
 				if day[0].strip("\n") == "C":
-					print(f"Block 3 ({schedule[3]}): {timedelta(seconds=int(returnSecondsAt(10, 47, 0) - returnSecondsSince(9, 49, 0)))} left in block")
+					print(f"Block 3 ({schedule[3]}): {timedelta(seconds=int(returnSecondsAt(10, 47, 0) - returnSecondsSince(0, 0, 0)))} left in block")
 				print("═"*40)
 			elif seconds_elapsed > returnSecondsAt(9, 49, 0) and seconds_elapsed < returnSecondsAt(10, 47, 0):
 				if day[0].strip("\n") == "A":
@@ -464,15 +474,15 @@ def main_menu():
 						print("═"*40)
 					elif schedule[8] == "1" and returnSecondsSince(11, 23, 0) > 0:
 						print("═"*40)
-						print(f"Block 4 ({schedule[4]}): {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(11, 27, 0)))} left in block")
+						print(f"Block 4 ({schedule[4]}): {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(0, 0, 0)))} left in block")
 						print("═"*40)
 					elif schedule[8] == "2" and returnSecondsSince(11, 27, 0) < 0:
 						print("═"*40)
-						print(f"Block 4 ({schedule[4]}): {timedelta(seconds=int(returnSecondsAt(11, 23, 0) - returnSecondsSince(10, 51, 0)))} left in block")
+						print(f"Block 4 ({schedule[4]}): {timedelta(seconds=int(returnSecondsAt(11, 23, 0) - returnSecondsSince(0, 0, 0)))} left in block")
 						print("═"*40)
 					elif schedule[8] == "2" and returnSecondsSince(11, 55, 0) > 0:
 						print("═"*40)
-						print(f"Block 4 ({schedule[4]}): {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(11, 57, 0)))} left in block")
+						print(f"Block 4 ({schedule[4]}): {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(0, 0, 0)))} left in block")
 						print("═"*40)
 					elif schedule[8] == "2" and returnSecondsSince(11, 23, 0) > 0 and returnSecondsSince(11, 55, 0) < 0:
 						print("═"*40)
@@ -480,120 +490,120 @@ def main_menu():
 						print("═"*40)
 					elif schedule[8] == "3" and returnSecondsSince(11, 55, 0) < 0:
 						print("═"*40)
-						print(f"Block 4 ({schedule[4]}): {timedelta(seconds=int(returnSecondsAt(11, 55, 0) - returnSecondsSince(10, 51, 0)))} left in block")
+						print(f"Block 4 ({schedule[4]}): {timedelta(seconds=int(returnSecondsAt(11, 55, 0) - returnSecondsSince(0, 0, 0)))} left in block")
 						print("═"*40)
 					elif schedule[8] == "3" and returnSecondsSince(11, 55, 0) > 0:
 						print("═"*40)
-						print(f"Lunch 3: {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(11, 55, 0)))} left in block")
+						print(f"Lunch 3: {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(0, 0, 0)))} left in block")
 						print("═"*40)
 				elif day[0].strip("\n") == "B":
 					if schedule[9] == "1" and returnSecondsSince(11, 23, 0) < 0:
 						print("═"*40)
-						print(f"Lunch 1: {timedelta(seconds=int(returnSecondsAt(11, 23, 0) - returnSecondsSince(10, 51, 0)))} left in block")
+						print(f"Lunch 1: {timedelta(seconds=int(returnSecondsAt(11, 23, 0) - returnSecondsSince(0, 0, 0)))} left in block")
 						print("═"*40)
 					elif schedule[9] == "1" and returnSecondsSince(11, 23, 0) > 0:
 						print("═"*40)
-						print(f"Block 4 ({schedule[7]}): {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(11, 27, 0)))} left in block")
+						print(f"Block 4 ({schedule[7]}): {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(0, 0, 0)))} left in block")
 						print("═"*40)
 					elif schedule[9] == "2" and returnSecondsSince(11, 27, 0) < 0:
 						print("═"*40)
-						print(f"Block 4 ({schedule[7]}): {timedelta(seconds=int(returnSecondsAt(11, 23, 0) - returnSecondsSince(10, 51, 0)))} left in block")
+						print(f"Block 4 ({schedule[7]}): {timedelta(seconds=int(returnSecondsAt(11, 23, 0) - returnSecondsSince(0, 0, 0)))} left in block")
 						print("═"*40)
 					elif schedule[9] == "2" and returnSecondsSince(11, 55, 0) > 0:
 						print("═"*40)
-						print(f"Block 4 ({schedule[7]}): {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(11, 57, 0)))} left in block")
+						print(f"Block 4 ({schedule[7]}): {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(0, 0, 0)))} left in block")
 						print("═"*40)
 					elif schedule[9] == "2" and returnSecondsSince(11, 23, 0) > 0 and returnSecondsSince(11, 55, 0) < 0:
 						print("═"*40)
-						print(f"Lunch 2: {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(11, 27, 0)))} left in block")
+						print(f"Lunch 2: {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(0, 0, 0)))} left in block")
 						print("═"*40)
 					elif schedule[9] == "3" and returnSecondsSince(11, 55, 0) < 0:
 						print("═"*40)
-						print(f"Block 4 ({schedule[7]}): {timedelta(seconds=int(returnSecondsAt(11, 55, 0) - returnSecondsSince(10, 51, 0)))} left in block")
+						print(f"Block 4 ({schedule[7]}): {timedelta(seconds=int(returnSecondsAt(11, 55, 0) - returnSecondsSince(0, 0, 0)))} left in block")
 						print("═"*40)
 					elif schedule[9] == "3" and returnSecondsSince(11, 55, 0) > 0:
 						print("═"*40)
-						print(f"Lunch 3: {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(11, 55, 0)))} left in block")
+						print(f"Lunch 3: {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(0, 0, 0)))} left in block")
 						print("═"*40)
 				elif day[0].strip("\n") == "C":
 					if schedule[10] == "1" and returnSecondsSince(11, 23, 0) < 0:
 						print("═"*40)
-						print(f"Lunch 1: {timedelta(seconds=int(returnSecondsAt(11, 23, 0) - returnSecondsSince(10, 51, 0)))} left in block")
+						print(f"Lunch 1: {timedelta(seconds=int(returnSecondsAt(11, 23, 0) - returnSecondsSince(0, 0, 0)))} left in block")
 						print("═"*40)
 					elif schedule[10] == "1" and returnSecondsSince(11, 23, 0) > 0:
 						print("═"*40)
-						print(f"Block 4 ({schedule[6]}): {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(11, 27, 0)))} left in block")
+						print(f"Block 4 ({schedule[6]}): {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(0, 0, 0)))} left in block")
 						print("═"*40)
 					elif schedule[10] == "2" and returnSecondsSince(11, 27, 0) < 0:
 						print("═"*40)
-						print(f"Block 4 ({schedule[6]}): {timedelta(seconds=int(returnSecondsAt(11, 23, 0) - returnSecondsSince(10, 51, 0)))} left in block")
+						print(f"Block 4 ({schedule[6]}): {timedelta(seconds=int(returnSecondsAt(11, 23, 0) - returnSecondsSince(0, 0, 0)))} left in block")
 						print("═"*40)
 					elif schedule[10] == "2" and returnSecondsSince(11, 55, 0) > 0:
 						print("═"*40)
-						print(f"Block 4 ({schedule[6]}): {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(11, 57, 0)))} left in block")
+						print(f"Block 4 ({schedule[6]}): {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(0, 0, 0)))} left in block")
 						print("═"*40)
 					elif schedule[10] == "2" and returnSecondsSince(11, 23, 0) > 0 and returnSecondsSince(11, 55, 0) < 0:
 						print("═"*40)
-						print(f"Lunch 2: {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(11, 27, 0)))} left in block")
+						print(f"Lunch 2: {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(0, 0, 0)))} left in block")
 						print("═"*40)
 					elif schedule[10] == "3" and returnSecondsSince(11, 55, 0) < 0:
 						print("═"*40)
-						print(f"Block 4 ({schedule[6]}): {timedelta(seconds=int(returnSecondsAt(11, 55, 0) - returnSecondsSince(10, 51, 0)))} left in block")
+						print(f"Block 4 ({schedule[6]}): {timedelta(seconds=int(returnSecondsAt(11, 55, 0) - returnSecondsSince(0, 0, 0)))} left in block")
 						print("═"*40)
 					elif schedule[10] == "3" and returnSecondsSince(11, 55, 0) > 0:
 						print("═"*40)
-						print(f"Lunch 3: {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(11, 55, 0)))} left in block")
+						print(f"Lunch 3: {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(0, 0, 0)))} left in block")
 						print("═"*40)
 				elif day[0].strip("\n") == "D":
 					if schedule[11] == "1" and returnSecondsSince(11, 23, 0) < 0:
 						print("═"*40)
-						print(f"Lunch 1: {timedelta(seconds=int(returnSecondsAt(11, 23, 0) - returnSecondsSince(10, 51, 0)))} left in block")
+						print(f"Lunch 1: {timedelta(seconds=int(returnSecondsAt(11, 23, 0) - returnSecondsSince(0, 0, 0)))} left in block")
 						print("═"*40)
 					elif schedule[11] == "1" and returnSecondsSince(11, 23, 0) > 0:
 						print("═"*40)
-						print(f"Block 4 ({schedule[5]}): {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(11, 27, 0)))} left in block")
+						print(f"Block 4 ({schedule[5]}): {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(0, 0, 0)))} left in block")
 						print("═"*40)
 					elif schedule[11] == "2" and returnSecondsSince(11, 27, 0) < 0:
 						print("═"*40)
-						print(f"Block 4 ({schedule[5]}): {timedelta(seconds=int(returnSecondsAt(11, 23, 0) - returnSecondsSince(10, 51, 0)))} left in block")
+						print(f"Block 4 ({schedule[5]}): {timedelta(seconds=int(returnSecondsAt(11, 23, 0) - returnSecondsSince(0, 0, 0)))} left in block")
 						print("═"*40)
 					elif schedule[11] == "2" and returnSecondsSince(11, 55, 0) > 0:
 						print("═"*40)
-						print(f"Block 4 ({schedule[5]}): {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(11, 57, 0)))} left in block")
+						print(f"Block 4 ({schedule[5]}): {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(0, 0, 0)))} left in block")
 						print("═"*40)
 					elif schedule[11] == "2" and returnSecondsSince(11, 23, 0) > 0 and returnSecondsSince(11, 55, 0) < 0:
 						print("═"*40)
-						print(f"Lunch 2: {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(11, 27, 0)))} left in block")
+						print(f"Lunch 2: {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(0, 0, 0)))} left in block")
 						print("═"*40)
 					elif schedule[11] == "3" and returnSecondsSince(11, 55, 0) < 0:
 						print("═"*40)
-						print(f"Block 4 ({schedule[5]}): {timedelta(seconds=int(returnSecondsAt(11, 55, 0) - returnSecondsSince(10, 51, 0)))} left in block")
+						print(f"Block 4 ({schedule[5]}): {timedelta(seconds=int(returnSecondsAt(11, 55, 0) - returnSecondsSince(0, 0, 0)))} left in block")
 						print("═"*40)
 					elif schedule[11] == "3" and returnSecondsSince(11, 55, 0) > 0:
 						print("═"*40)
-						print(f"Lunch 3: {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(11, 55, 0)))} left in block")
+						print(f"Lunch 3: {timedelta(seconds=int(returnSecondsAt(12, 27, 0) - returnSecondsSince(0, 0, 0)))} left in block")
 						print("═"*40)
 			elif seconds_elapsed < returnSecondsAt(1, 29, 0) and seconds_elapsed > returnSecondsAt(12, 31, 0):
 				print("═"*40)
 				if day[0].strip("\n") == "A":
-					print(f"Block 5 ({schedule[5]}): {timedelta(seconds=int(returnSecondsAt(1, 29, 0) - returnSecondsSince(12, 31, 0)))} left in block")
+					print(f"Block 5 ({schedule[5]}): {timedelta(seconds=int(returnSecondsAt(1, 29, 0) - returnSecondsSince(0, 0, 0)))} left in block")
 				elif day[0].strip("\n") == "B":
-					print(f"Block 5 ({schedule[4]}): {timedelta(seconds=int(returnSecondsAt(1, 29, 0) - returnSecondsSince(12, 31, 0)))} left in block")
+					print(f"Block 5 ({schedule[4]}): {timedelta(seconds=int(returnSecondsAt(1, 29, 0) - returnSecondsSince(0, 0, 0)))} left in block")
 				elif day[0].strip("\n") == "C":
-					print(f"Block 5 ({schedule[8]}): {timedelta(seconds=int(returnSecondsAt(1, 29, 0) - returnSecondsSince(12, 31, 0)))} left in block")
+					print(f"Block 5 ({schedule[8]}): {timedelta(seconds=int(returnSecondsAt(1, 29, 0) - returnSecondsSince(0, 0, 0)))} left in block")
 				elif day[0].strip("\n") == "D":
-					print(f"Block 5 ({schedule[7]}): {timedelta(seconds=int(returnSecondsAt(1, 29, 0) - returnSecondsSince(12, 31, 0)))} left in block")
+					print(f"Block 5 ({schedule[7]}): {timedelta(seconds=int(returnSecondsAt(1, 29, 0) - returnSecondsSince(0, 0, 0)))} left in block")
 				print("═"*40)
 			elif seconds_elapsed > returnSecondsAt(1, 29, 0) and seconds_elapsed < returnSecondsAt(2, 31, 0):
 				print("═"*40)
 				if day[0].strip("\n") == "A":
-					print(f"Block 6: {timedelta(seconds=int(returnSecondsAt(2, 31, 0) - returnSecondsSince(1, 33, 0)))} left in block")
+					print(f"Block 6: {timedelta(seconds=int(returnSecondsAt(2, 31, 0) - returnSecondsSince(0, 0, 0)))} left in block")
 				elif day[0].strip("\n") == "B":
-					print(f"Block 6: {timedelta(seconds=int(returnSecondsAt(2, 31, 0) - returnSecondsSince(1, 33, 0)))} left in block")
+					print(f"Block 6: {timedelta(seconds=int(returnSecondsAt(2, 31, 0) - returnSecondsSince(0, 0, 0)))} left in block")
 				elif day[0].strip("\n") == "C":
-					print(f"Block 6: {timedelta(seconds=int(returnSecondsAt(2, 31, 0) - returnSecondsSince(1, 33, 0)))} left in block")
+					print(f"Block 6: {timedelta(seconds=int(returnSecondsAt(2, 31, 0) - returnSecondsSince(0, 0, 0)))} left in block")
 				elif day[0].strip("\n") == "D":
-					print(f"Block 6: {timedelta(seconds=int(returnSecondsAt(2, 31, 0) - returnSecondsSince(1, 33, 0)))} left in block")
+					print(f"Block 6: {timedelta(seconds=int(returnSecondsAt(2, 31, 0) - returnSecondsSince(0, 0, 0)))} left in block")
 				print("═"*40)
 		print("Tomorrows Agenda:")
 		if day[0].strip("\n") == "A":
@@ -616,14 +626,14 @@ def main_menu():
 			print(f"Block 1 - {schedule[3]}")
 			print(f"Block 2 - {schedule[0]}")
 			print(f"Block 3 - {schedule[1]}")
-			if schedule[8] == "1":
+			if schedule[9] == "1":
 				print(f"Lunch 1")
 				print(f"Block 4 - {schedule[7]}")
-			elif schedule[8] == "2":
+			elif schedule[9] == "2":
 				print(f"Lunch 2")
 				print(f"Block 4 - {schedule[7]}")
 				print(f"Lunch 2")
-			elif schedule[8] == "3":
+			elif schedule[9] == "3":
 				print(f"Block 4 - {schedule[7]}")
 				print(f"Lunch 3")
 			print(f"Block 5 - {schedule[4]}")
@@ -632,14 +642,14 @@ def main_menu():
 			print(f"Block 1 - {schedule[2]}")
 			print(f"Block 2 - {schedule[3]}")
 			print(f"Block 3 - {schedule[0]}")
-			if schedule[8] == "1":
+			if schedule[10] == "1":
 				print(f"Lunch 1")
 				print(f"Block 4 - {schedule[6]}")
-			elif schedule[8] == "2":
+			elif schedule[10] == "2":
 				print(f"Lunch 2")
 				print(f"Block 4 - {schedule[6]}")
 				print(f"Lunch 2")
-			elif schedule[8] == "3":
+			elif schedule[10] == "3":
 				print(f"Block 4 - {schedule[6]}")
 				print(f"Lunch 3")
 			print(f"Block 5 - {schedule[7]}")
@@ -648,14 +658,14 @@ def main_menu():
 			print(f"Block 1 - {schedule[1]}")
 			print(f"Block 2 - {schedule[2]}")
 			print(f"Block 3 - {schedule[3]}")
-			if schedule[8] == "1":
+			if schedule[11] == "1":
 				print(f"Lunch 1")
 				print(f"Block 4 - {schedule[5]}")
-			elif schedule[8] == "2":
+			elif schedule[11] == "2":
 				print(f"Lunch 2")
 				print(f"Block 4 - {schedule[5]}")
 				print(f"Lunch 2")
-			elif schedule[8] == "3":
+			elif schedule[11] == "3":
 				print(f"Block 4 - {schedule[5]}")
 				print(f"Lunch 3")
 			print(f"Block 5 - {schedule[6]}")
