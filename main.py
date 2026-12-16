@@ -128,13 +128,11 @@ if seconds_elapsed > 52000:
 	day_over = True
 
 	if day[1] == now.strftime("%m/%d"):
-		print('here')
 		daytoset = addDay(day[0], 1)
 		i = 1
 		while daytoset in daysoff:
 			daytoset = addDay(day[0], i)
 			i += 1
-			print('here')
 
 		with open(resource_path('daydate.txt'), 'w') as f:
 			if day[0].strip("\n").strip("\n") == "A":
