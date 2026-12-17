@@ -82,7 +82,7 @@ elapsed = now - midnight
 seconds_elapsed = elapsed.total_seconds()
 running = True
 day_of_year = datetime.now().timetuple().tm_yday
-
+readable_current_date = now.strftime("%m/%d")
 main_menu_loaded = True
 schedule_menu_loaded = False
 modify_schedule_menu_loaded = False
@@ -128,32 +128,47 @@ with open(resource_path('daydate.txt'), 'r') as file:
 	for i in range(len(day)):
 		day[i] = day[i].strip()
 
-daytoset = addDay(day[0], 1)
+daytoset = addDay(day[1], 1)
+daylettertoset = day[0].strip()
+
+print(daylettertoset)
 
 if seconds_elapsed > 52000:
 	day_over = True
-	if day[1] == now.strftime("%m/%d") or datetime.strptime(daytoset, "%m/%d") < datetime.strptime(day[1].strip("%"), "%m/%d"):
-		daytoset = addDay(day[0], 1)
+	if day[1] == now.strftime("%m/%d") or datetime.strptime(daytoset, "%m/%d") < datetime.strptime(readable_current_date, "%m/%d"):
+		daytoset = addDay(day[1], 1)
 		i = 1
+		#broken
+		if daylettertoset.strip("\n") == "A":
+			daylettertoset = "B"
+		elif daylettertoset.strip("\n") == "B":
+			daylettertoset = "C"
+		elif daylettertoset.strip("\n") == "C":
+			daylettertoset = "D"
+		elif daylettertoset.strip("\n") == "D":
+			daylettertoset = "A"
 
-		while daytoset in daysoff or datetime.strptime(daytoset, "%m/%d") < datetime.strptime(day[1].strip("%"), "%m/%d"):
-			daytoset = addDay(day[0], i)
+		print(daylettertoset)
+
+		while daytoset in daysoff or datetime.strptime(daytoset, "%m/%d") < datetime.strptime(readable_current_date, "%m/%d"):
+			daytoset = addDay(day[1], i)
 			i += 1
-			print("here")
+			if daylettertoset.strip("\n") == "A":
+				daylettertoset = "B"
+			elif daylettertoset.strip("\n") == "B":
+				daylettertoset = "C"
+			elif daylettertoset.strip("\n") == "C":
+				daylettertoset = "D"
+			elif daylettertoset.strip("\n") == "D":
+				daylettertoset = "A"
 
-		with open(resource_path('daydate.txt'), 'w') as f:
-			if day[0] == "A":
-				f.write("B\n")
-				f.write(daytoset)
-			elif day[0] == "B":
-				f.write("C\n")
-				f.write(daytoset)
-			elif day[0] == "C":
-				f.write("D\n")
-				f.write(daytoset)
-			if day[0] == "D":
-				f.write("A\n")
-				f.write(daytoset)
+			print(daylettertoset)
+
+
+	with open(resource_path('daydate.txt'), 'w') as f:
+		f.write(f"{daylettertoset}\n")
+		f.write(daytoset)
+
 
 if seconds_elapsed < int(returnSecondsAt(7, 40, 0)):
 	day_over = True
