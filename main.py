@@ -128,6 +128,7 @@ with open(resource_path('daydate.txt'), 'r') as file:
 	for i in range(len(day)):
 		day[i] = day[i].strip()
 
+print(seconds_elapsed)
 if seconds_elapsed > 52000:
 	day_over = True
 	print("i am here")
