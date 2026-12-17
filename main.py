@@ -130,7 +130,7 @@ with open(resource_path('daydate.txt'), 'r') as file:
 
 if seconds_elapsed > 52000:
 	day_over = True
-
+	print("i am here")
 	if day[1] == now.strftime("%m/%d"):
 		daytoset = addDay(day[0], 1)
 		i = 1
