@@ -128,11 +128,9 @@ with open(resource_path('daydate.txt'), 'r') as file:
 	for i in range(len(day)):
 		day[i] = day[i].strip()
 
-print(seconds_elapsed)
 if seconds_elapsed > 52000:
 	day_over = True
-	print("i am here")
-	if day[1] == now.strftime("%m/%d"):
+	if day[1] == now.strftime("%m/%d") or datetime.strptime(daytoset, "%m/%d") < datetime.strptime(day[1].strip("%"), "%m/%d"):
 		daytoset = addDay(day[0], 1)
 		i = 1
 
