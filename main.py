@@ -81,6 +81,7 @@ midnight = now.replace(hour=0, minute=0, second=0, microsecond=0)
 elapsed = now - midnight
 seconds_elapsed = elapsed.total_seconds()
 running = True
+day_of_year = datetime.now().timetuple().tm_yday
 
 main_menu_loaded = True
 schedule_menu_loaded = False
@@ -124,7 +125,8 @@ def setMenu():
 
 with open(resource_path('daydate.txt'), 'r') as file:
 	day = file.readlines()
-	day[0] = day[0]
+	for i in range(len(day)):
+		day[i] = day[i].strip()
 
 if seconds_elapsed > 52000:
 	day_over = True
@@ -132,7 +134,8 @@ if seconds_elapsed > 52000:
 	if day[1] == now.strftime("%m/%d"):
 		daytoset = addDay(day[0], 1)
 		i = 1
-		while daytoset in daysoff:
+
+		while daytoset in daysoff or datetime.strptime(day[1], "%m/%d") < datetime.strptime(daytoset, "%m/%d"):
 			daytoset = addDay(day[0], i)
 			i += 1
 
