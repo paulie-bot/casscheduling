@@ -135,7 +135,7 @@ if seconds_elapsed > 52000:
 		daytoset = addDay(day[0], 1)
 		i = 1
 
-		while daytoset in daysoff or datetime.strptime(day[1], "%m/%d") < datetime.strptime(daytoset, "%m/%d"):
+		while daytoset in daysoff or datetime.strptime(daytoset, "%m/%d") < datetime.strptime(day[1], "%m/%d"):
 			daytoset = addDay(day[0], i)
 			i += 1
 
