@@ -393,6 +393,8 @@ def modify_schedule():
 def clear_screen():
 	os.system('cls' if os.name == 'nt' else 'clear')
 
+current_date = now.strftime("%m/%d/%Y")
+
 def main_menu():
 	global taking_input
 	if taking_input == False:
@@ -405,6 +407,7 @@ def main_menu():
 		global now
 		global readable
 		global readable_current_date
+		global current_date
 		global midnight
 		global elapsed
 		global seconds_elapsed
@@ -417,7 +420,7 @@ def main_menu():
 
 
 		print("═"*40)
-		print(f"Date: {now.strftime("%m/%d/%Y")}")
+		print(f"Date: {current_date}")
 		print(f"Time: {readable}")
 		if day_over:
 			print(f"Next Day: {day[0]}")
