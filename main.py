@@ -147,7 +147,7 @@ daylettertoset = day[0].strip()
 if seconds_elapsed < int(returnSecondsAt(7, 40, 0)):
 	day_over = True
 
-if (seconds_elapsed > 52000 or seconds_elapsed < 27600) and date.strptime(day[1], "%m/%d") < date.strptime(readable_current_date, "%m/%d"):
+if (seconds_elapsed > 52000 or seconds_elapsed < 27600) or datetime.strptime(day[1], "%m/%d") < datetime.strptime(readable_current_date, "%m/%d"):
 	#works if its the day before the day off,  does not work otherwise.  will fix later
 	day_over = True
 	next_day_found = False
