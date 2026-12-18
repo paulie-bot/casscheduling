@@ -2,6 +2,12 @@ from datetime import *
 import time
 import os
 import select
+import warnings
+
+#we're going to pretend theres no problems until there is a problem
+warnings.filterwarnings("ignore", category=DeprecationWarning)
+
+
 try:
 	from pynput.keyboard import Controller, Key, Listener
 	use_keyboard = 0
@@ -95,6 +101,13 @@ day_over = False
 def addDay(s, c):
 	return (date.today() + timedelta(days=c)).strftime("%m/%d")
 
+def findNextDayOff(dy, dyo):
+	i = 1
+	while dy not in dyo:
+		dy = addDay(dy, i)
+		
+	return dy
+
 def returnSecondsAt(hour, minute, second):
 	return ((hour*60)*60) + (minute*60) + second
 
@@ -131,47 +144,39 @@ with open(resource_path('daydate.txt'), 'r') as file:
 daytoset = addDay(day[1], 1)
 daylettertoset = day[0].strip()
 
-print(daylettertoset)
-
-if seconds_elapsed > 52000:
+if seconds_elapsed < int(returnSecondsAt(7, 40, 0)):
 	day_over = True
-	if day[1] == now.strftime("%m/%d") or datetime.strptime(daytoset, "%m/%d") < datetime.strptime(readable_current_date, "%m/%d"):
-		daytoset = addDay(day[1], 1)
-		i = 1
-		#broken
-		if daylettertoset.strip("\n") == "A":
-			daylettertoset = "B"
-		elif daylettertoset.strip("\n") == "B":
-			daylettertoset = "C"
-		elif daylettertoset.strip("\n") == "C":
-			daylettertoset = "D"
-		elif daylettertoset.strip("\n") == "D":
-			daylettertoset = "A"
 
-		print(daylettertoset)
-
-		while daytoset in daysoff or datetime.strptime(daytoset, "%m/%d") < datetime.strptime(readable_current_date, "%m/%d"):
+if (seconds_elapsed > 52000 or seconds_elapsed < 27600) and date.strptime(day[1], "%m/%d") < date.strptime(readable_current_date, "%m/%d"):
+	#works if its the day before the day off,  does not work otherwise.  will fix later
+	day_over = True
+	next_day_found = False
+	i = 1
+	if day[1] == readable_current_date or datetime.strptime(daytoset, "%m/%d") < datetime.strptime(readable_current_date, "%m/%d"):
+		while next_day_found != True or datetime.strptime(daytoset, "%m/%d") <= datetime.strptime(findNextDayOff(readable_current_date, daysoff), "%m/%d"):
 			daytoset = addDay(day[1], i)
 			i += 1
-			if daylettertoset.strip("\n") == "A":
-				daylettertoset = "B"
-			elif daylettertoset.strip("\n") == "B":
-				daylettertoset = "C"
-			elif daylettertoset.strip("\n") == "C":
-				daylettertoset = "D"
-			elif daylettertoset.strip("\n") == "D":
-				daylettertoset = "A"
+			if daytoset not in daysoff:
+				if daylettertoset.strip("\n") == "A":
+					daylettertoset = "B"
+				elif daylettertoset.strip("\n") == "B":
+					daylettertoset = "C"
+				elif daylettertoset.strip("\n") == "C":
+					daylettertoset = "D"
+				elif daylettertoset.strip("\n") == "D":
+					daylettertoset = "A"
 
-			print(daylettertoset)
-
+				next_day_found = True
+			print(f"{daytoset} | {daylettertoset}")
 
 	with open(resource_path('daydate.txt'), 'w') as f:
 		f.write(f"{daylettertoset}\n")
 		f.write(daytoset)
 
 
-if seconds_elapsed < int(returnSecondsAt(7, 40, 0)):
-	day_over = True
+input()
+
+
 
 with open(resource_path('daydate.txt'), 'r') as file:
 	day = file.readlines()
