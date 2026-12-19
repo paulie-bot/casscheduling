@@ -688,13 +688,29 @@ def on_press(key):
 			return False
 		elif key.char == 'f' and activated_ui == "main_menu":
 			activated_ui = "schedule_menu"
-		elif key.char == 'r' and activated_ui == "schedule_menu":
+		elif key.char == 's' and activated_ui == "main_menu":
+			activated_ui = "settings_menu"
+		elif key.char == 'r' and (activated_ui == "schedule_menu" or activated_ui == "settings_menu"):
 			activated_ui = "main_menu"
 		elif key.char == 'e' and activated_ui == "schedule_menu":
 			activated_ui = "modify_schedule_menu"
 		elif key.char == 't' and activated_ui == "schedule_menu":
 			write_schedule()
 
+		elif key.char == 'f' and activated_ui == "settings_menu":
+			pass
+		elif key.char == 'g' and activated_ui == "settings_menu":
+			import subprocess
+
+			# Run 'git pull' inside the target directory
+			result = subprocess.run(
+			["git", "pull"],
+				capture_output=True,
+				text=True,
+				check=True
+			)
+
+			print(result.stdout)
 	except AttributeError:
 		pass
 
@@ -703,7 +719,8 @@ def settings_menu():
 	print(f"F: Activate Debug Mode ({"ACTIVATED" if settings[0] == True else "DEACTIVATED"})")
 	print(f"G: Attempt Update ({"ACTIVATED" if settings[1] == True else "DEACTIVATED"})")
 	print("R: Main Menu")
-
+	print("═"*40)
+	
 if use_keyboard == 0:
 	listener = Listener(on_press=on_press)
 	listener.start()
