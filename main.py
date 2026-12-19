@@ -745,6 +745,8 @@ else:
 				load_schedule()
 			elif activated_ui == "modify_schedule_menu":
 				modify_schedule()
+			elif activated_ui == "settings_menu":
+				settings_menu()
 
 			key = get_key()
 
@@ -753,6 +755,8 @@ else:
 					running = False
 				elif key == 'f' and activated_ui == "main_menu" == True and taking_input == False:
 					load_schedule()
+				elif key == 's'and activated_ui == "main_menu" == True and taking_input == False:
+					settings_menu()
 				elif key == 'r' and (activated_ui == "schedule_menu" or activated_ui == "settings_menu") and taking_input == False:
 					main_menu()
 				elif key == 'e' and activated_ui == "schedule_menu"and taking_input == False:
@@ -764,16 +768,15 @@ else:
 					pass
 				elif key == 'g' and activated_ui == "settings_menu":
 					import subprocess
-					repo_path = "/path/to/your/local/repo"
 
 					# Run 'git pull' inside the target directory
 					result = subprocess.run(
 					["git", "pull"],
-						cwd=repo_path,
 						capture_output=True,
 						text=True,
 						check=True
 					)
+
 			except AttributeError:
 				pass
 
