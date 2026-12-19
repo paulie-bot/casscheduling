@@ -3,6 +3,7 @@ import time
 import os
 import select
 import warnings
+import subprocess
 
 #we're going to pretend theres no problems until there is a problem
 warnings.filterwarnings("ignore", category=DeprecationWarning)
@@ -38,6 +39,11 @@ def on_press(key):
 with keyboard.Listener(on_press=on_press) as listener:
     listener.join()
 """
+
+global activated_ui
+activated_ui = "main_menu"
+
+settings = [False, False]
 
 #whatever google told me to use to make sure pyinstaller doesnt fuck up file reading post compilation
 def resource_path(relative_path):
@@ -89,9 +95,6 @@ seconds_elapsed = elapsed.total_seconds()
 running = True
 day_of_year = datetime.now().timetuple().tm_yday
 readable_current_date = now.strftime("%m/%d")
-main_menu_loaded = True
-schedule_menu_loaded = False
-modify_schedule_menu_loaded = False
 
 taking_input = False
 
@@ -126,14 +129,9 @@ with open(resource_path('daystoignore.txt'), 'r') as file:
 		daysoff[i] = daysoff[i].strip("\n")
 
 def setMenu():
-	global main_menu_loaded
-	global schedule_menu_loaded
-	global modify_schedule_menu_loaded
+	global activated_ui
 
-	main_menu_loaded = False
-	schedule_menu_loaded = False
-	modify_schedule_menu_loaded = True
-	schedule_menu_loaded = False
+	activated_ui = "modify_schedule_menu"
 	print("Loading...")
 
 with open(resource_path('daydate.txt'), 'r') as file:
@@ -194,13 +192,6 @@ def load_schedule():
 	if taking_input == False:	
 		clear_screen()
 
-		global main_menu_loaded
-		global schedule_menu_loaded
-
-		main_menu_loaded = False
-		schedule_menu_loaded = True
-		modify_schedule_menu_loaded = False
-
 		print("═"*40)
 		print(f"Period 1: {schedule[0]}")
 		print(f"Period 2: {schedule[1]}")
@@ -221,11 +212,9 @@ def load_schedule():
 		print("═"*40)
 
 def write_schedule():
-	global schedule
-	global schedule_menu_loaded
-	global modify_schedule_menu_loaded
+	global activated_ui
 
-	if schedule_menu_loaded == True and modify_schedule_menu_loaded == False:
+	if activated_ui == "schedule_menu":
 		with open(resource_path('schedule.txt'), 'w') as file:
 			for item in schedule:
 				file.write(f"{item}\n")
@@ -233,22 +222,10 @@ def write_schedule():
 	print("Schedule Successfully Written!")
 
 def modify_schedule():
+	global activated_ui
 	clear_screen()
 
-	global schedule_menu_loaded
-	global main_menu_loaded
-	global modify_schedule_menu_loaded
-	global taking_input
-
-	if schedule_menu_loaded == True:
-		main_menu_loaded = False
-		schedule_menu_loaded = False
-		modify_schedule_menu_loaded = True
-		schedule_menu_loaded = False
-	else:
-		pass
-
-	if modify_schedule_menu_loaded == True:
+	if activated_ui == "modify_schedule_menu":
 		print("═"*40)
 		print(f"(1) Period 1: {schedule[0]}")
 		print(f"(2) Period 2: {schedule[1]}")
@@ -405,15 +382,12 @@ def modify_schedule():
 			schedule[11] = change
 		elif selected == 'R':
 			taking_input = False
-			main_menu()
+			activated_ui = "main_menu"
 		elif selected == 'r':
 			taking_input = False
-			main_menu()
+			activated_ui = "main_menu"
 
-		main_menu_loaded = True
-		schedule_menu_loaded = False
-		modify_schedule_menu_loaded = False
-		taking_input = False
+		activated_ui = "main_menu"
 
 def clear_screen():
 	os.system('cls' if os.name == 'nt' else 'clear')
@@ -422,12 +396,10 @@ current_date = now.strftime("%m/%d/%Y")
 
 def main_menu():
 	global taking_input
+	global activated_ui
+
 	if taking_input == False:
 		clear_screen()
-
-		global main_menu_loaded
-		global schedule_menu_loaded
-		global modify_schedule_menu_loaded
 
 		global now
 		global readable
@@ -438,10 +410,6 @@ def main_menu():
 		global seconds_elapsed
 		global listener
 		global day
-
-		main_menu_loaded = True
-		schedule_menu_loaded = False
-		modify_schedule_menu_loaded = False
 
 
 		print("═"*40)
@@ -710,26 +678,31 @@ def exit_program():
 	running = False
 
 def on_press(key):
+	global activated_ui
 	global running
-	global main_menu_loaded
-	global modify_schedule_menu_loaded
-	global schedule_menu_loaded
 	global listener
 
 	try:
 		if key.char == 'q':
 			running = False
 			return False
-		elif key.char == 'f' and main_menu_loaded == True:
-			load_schedule()
-		elif key.char == 'r' and schedule_menu_loaded == True:
-			main_menu()
-		elif key.char == 'e' and schedule_menu_loaded == True:
-			modify_schedule()
-		elif key.char == 't' and schedule_menu_loaded == True:
+		elif key.char == 'f' and activated_ui == "main_menu":
+			activated_ui = "schedule_menu"
+		elif key.char == 'r' and activated_ui == "schedule_menu":
+			activated_ui = "main_menu"
+		elif key.char == 'e' and activated_ui == "schedule_menu":
+			activated_ui = "modify_schedule_menu"
+		elif key.char == 't' and activated_ui == "schedule_menu":
 			write_schedule()
+
 	except AttributeError:
 		pass
+
+def settings_menu():
+	print("═"*40)
+	print(f"F: Activate Debug Mode ({"ACTIVATED" if settings[0] == True else "DEACTIVATED"})")
+	print(f"G: Attempt Update ({"ACTIVATED" if settings[1] == True else "DEACTIVATED"})")
+	print("R: Main Menu")
 
 if use_keyboard == 0:
 	listener = Listener(on_press=on_press)
@@ -744,20 +717,21 @@ if use_keyboard == 0:
 		elapsed = now - midnight
 		seconds_elapsed = elapsed.total_seconds()
 
-		if main_menu_loaded == True:
+		if activated_ui == "main_menu":
 			main_menu()
-		elif schedule_menu_loaded == True:
+		elif activated_ui == "schedule_menu":
 			load_schedule()
-		elif modify_schedule_menu_loaded == True:
+		elif activated_ui == "modify_schedule_menu":
 			modify_schedule()
+		elif activated_ui == "settings_menu":
+			settings_menu()
 
-		time.sleep(1)
+		time.sleep(0.25)
 		clear_screen()
 else:
 	try:
 		tty.setcbreak(sys.stdin.fileno())
 		while running:
-
 			now = datetime.now()
 			readable = now.strftime("%I:%M:%S %p")
 			readable_current_date = now.strftime("%m/%d")
@@ -765,11 +739,11 @@ else:
 			elapsed = now - midnight
 			seconds_elapsed = elapsed.total_seconds()
 
-			if main_menu_loaded == True:
+			if activated_ui == "main_menu":
 				main_menu()
-			elif schedule_menu_loaded == True:
+			elif activated_ui == "schedule_menu":
 				load_schedule()
-			elif modify_schedule_menu_loaded == True:
+			elif activated_ui == "modify_schedule_menu":
 				modify_schedule()
 
 			key = get_key()
@@ -777,18 +751,33 @@ else:
 			try:
 				if key == 'q':
 					running = False
-				elif key == 'f' and main_menu_loaded == True and taking_input == False:
+				elif key == 'f' and activated_ui == "main_menu" == True and taking_input == False:
 					load_schedule()
-				elif key == 'r' and schedule_menu_loaded == True and taking_input == False:
+				elif key == 'r' and (activated_ui == "schedule_menu" or activated_ui == "settings_menu") and taking_input == False:
 					main_menu()
-				elif key == 'e' and schedule_menu_loaded == True and taking_input == False:
+				elif key == 'e' and activated_ui == "schedule_menu"and taking_input == False:
 					modify_schedule()
-				elif key == 't' and schedule_menu_loaded == True and taking_input == False:
+				elif key == 't' and activated_ui == "schedule_menu" and taking_input == False:
 					write_schedule()
+
+				elif key == 'f' and activated_ui == "settings_menu":
+					pass
+				elif key == 'g' and activated_ui == "settings_menu":
+					import subprocess
+					repo_path = "/path/to/your/local/repo"
+
+					# Run 'git pull' inside the target directory
+					result = subprocess.run(
+					["git", "pull"],
+						cwd=repo_path,
+						capture_output=True,
+						text=True,
+						check=True
+					)
 			except AttributeError:
 				pass
 
-			time.sleep(1)
+			time.sleep(0.25)
 			clear_screen()
 	finally:
 		if use_keyboard == 1:
